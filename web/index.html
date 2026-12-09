@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0d0f12">
+<title>Beam</title>
+<style>
+:root{--bg:#0d0f12;--card:#161a20;--card2:#1d222a;--line:#2a313b;--text:#e9edf2;--dim:#8d97a5;--acc:#5ab0ff;--acc2:#2d7fd1;--ok:#4cc38a;--warn:#f0b54a;--bad:#ff6b6b;--r:14px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:env(safe-area-inset-top) 0 40px}
+.wrap{max-width:720px;margin:0 auto;padding:14px}
+header{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.logo{font-weight:800;font-size:22px;letter-spacing:.5px}
+.logo b{color:var(--acc)}
+select,input,textarea,button{font:inherit;color:inherit}
+select,input[type=text],input[type=number],textarea{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 11px;width:100%}
+header select{margin-left:auto;width:auto;max-width:60%}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:12px}
+.title{font-weight:650;font-size:17px;word-break:break-word}
+.sub{color:var(--dim);font-size:13px}
+.row{display:flex;align-items:center;gap:8px}
+.between{justify-content:space-between}
+button{background:var(--card2);border:1px solid var(--line);border-radius:10px;padding:9px 13px;cursor:pointer}
+button:active{transform:scale(.97)}
+button.pri{background:var(--acc2);border-color:var(--acc2);color:#fff;font-weight:600}
+button.ghost{background:none}
+button:disabled{opacity:.4}
+.ctrls{display:flex;justify-content:center;gap:10px;margin:12px 0 4px}
+.ctrls button{width:56px;height:52px;font-size:15px;border-radius:14px}
+.ctrls .big{width:72px;background:var(--acc2);border-color:var(--acc2);font-size:22px}
+input[type=range]{width:100%;accent-color:var(--acc);height:28px}
+.times{display:flex;justify-content:space-between;color:var(--dim);font-size:12px;font-variant-numeric:tabular-nums;margin-top:-4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{border-radius:999px;padding:6px 12px;font-size:13px;background:var(--card2);border:1px solid var(--line)}
+.chip.on{background:var(--acc2);border-color:var(--acc2);color:#fff}
+.label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);margin:12px 0 2px}
+.tabs{display:flex;gap:6px;margin:4px 0 12px}
+.tabs button{flex:1}
+.tabs button.on{background:var(--text);color:#000;border-color:var(--text);font-weight:600}
+.list .item{display:flex;align-items:center;gap:10px;padding:11px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.list .item:last-child{border-bottom:0}
+.item .grow{flex:1;min-width:0}
+.ell{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{font-size:11px;padding:2px 7px;border-radius:6px;background:var(--card2);border:1px solid var(--line);color:var(--dim);white-space:nowrap}
+.badge.g{color:var(--ok);border-color:#2b5a43}
+.badge.y{color:var(--warn);border-color:#5c4a22}
+.bar{height:6px;background:var(--card2);border-radius:4px;overflow:hidden;margin-top:8px}
+.bar>i{display:block;height:100%;background:var(--acc);width:0;transition:width .4s}
+.err{background:#3a1d20;border:1px solid #6b2c33;color:#ffb4b4;border-radius:10px;padding:9px 11px;margin-top:8px;font-size:14px}
+.note{background:var(--card2);border-radius:10px;padding:9px 11px;font-size:13px;color:var(--dim)}
+.hidden{display:none!important}
+.sheet{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:9}
+.sheet .card{width:100%;max-width:720px;max-height:88vh;overflow:auto;margin:0;border-radius:18px 18px 0 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:10;max-width:90%}
+#qr{background:#fff;padding:10px;border-radius:10px;width:max-content;margin:8px 0}
+a{color:var(--acc)}
+.vol{display:flex;align-items:center;gap:8px;margin-top:8px}
+.vol button{padding:6px 10px}
+.vol .vstep{width:42px;height:38px;font-size:20px;line-height:1;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.volnum{min-width:34px;text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">Be<b>am</b></div>
+    <select id="device" title="TV"></select>
+  </header>
+
+  <!-- Now playing -->
+  <div class="card" id="np">
+    <div class="row between">
+      <div style="min-width:0">
+        <div class="title ell" id="npTitle">Nothing playing</div>
+        <div class="sub" id="npSub">Pick a video below</div>
+      </div>
+      <button class="ghost" id="stopBtn" title="Stop">■</button>
+    </div>
+    <div id="prep" class="hidden">
+      <div class="sub" id="prepText" style="margin-top:8px"></div>
+      <div class="bar"><i id="prepBar"></i></div>
+    </div>
+    <div id="errBox" class="err hidden"></div>
+    <input type="range" id="seek" min="0" max="1000" value="0" step="1" style="margin-top:10px">
+    <div class="times"><span id="tCur">0:00</span><span id="tDur">0:00</span></div>
+    <div class="ctrls">
+      <button data-rel="-30">-30</button>
+      <button data-rel="-10">-10</button>
+      <button class="big" id="playBtn">▶</button>
+      <button data-rel="10">+10</button>
+      <button data-rel="30">+30</button>
+    </div>
+    <div class="vol">
+      <button id="muteBtn" class="ghost">🔊</button>
+      <button class="vstep" data-vstep="-1" title="Volume down (hold to repeat)">−</button>
+      <input type="range" id="vol" min="0" max="100" step="1" value="50">
+      <button class="vstep" data-vstep="1" title="Volume up (hold to repeat)">+</button>
+      <span id="volNum" class="volnum">–</span>
+    </div>
+    <div id="audioWrap" class="hidden"><div class="label">Audio</div><div class="chips" id="audioChips"></div></div>
+    <div id="subWrap" class="hidden"><div class="label">Subtitles</div><div class="chips" id="subChips"></div></div>
+  </div>
+
+  <div class="tabs">
+    <button data-tab="web" class="on">Websites</button>
+    <button data-tab="files">My files</button>
+    <button data-tab="settings">Settings</button>
+  </div>
+
+  <!-- Websites -->
+  <section id="tab-web">
+    <div class="card">
+      <div class="row">
+        <input type="text" id="linkIn" placeholder="Paste a page link (YouTube, Vimeo, news sites…)">
+        <button class="pri" id="linkBtn">Cast</button>
+      </div>
+      <div class="sub" style="margin-top:8px">Or open any video site in Chrome on your Mac. The Beam extension finds the videos on that page and lists them here.</div>
+    </div>
+    <div id="pages"></div>
+  </section>
+
+  <!-- Files -->
+  <section id="tab-files" class="hidden">
+    <div class="card">
+      <div class="row between"><button class="ghost" id="upBtn">‹ Back</button><span class="sub ell" id="crumb"></span></div>
+      <div class="list" id="files"></div>
+    </div>
+  </section>
+
+  <!-- Settings -->
+  <section id="tab-settings" class="hidden">
+    <div class="card">
+      <div class="label" style="margin-top:0">Phone remote</div>
+      <div class="sub">Scan this with your phone (same Wi-Fi) to control Beam from it.</div>
+      <div id="qr"></div>
+      <div class="sub" style="word-break:break-all"><a id="phoneLink" href="#"></a></div>
+    </div>
+    <div class="card">
+      <div class="label" style="margin-top:0">TV not showing up?</div>
+      <div class="sub">Type the TV's IP address (on the TV: Settings → Network &amp; Internet → your Wi-Fi). Beam will then connect to it directly every time.</div>
+      <div class="row" style="margin-top:8px"><input type="text" id="tvIp" placeholder="e.g. 192.168.1.23"><button class="pri" id="tvIpBtn">Add</button></div>
+      <div class="sub" id="knownHosts" style="margin-top:6px"></div>
+    </div>
+    <div class="card">
+      <div class="label" style="margin-top:0">Media folders (one per line)</div>
+      <textarea id="folders" rows="4"></textarea>
+      <div class="label">Website videos</div>
+      <select id="webMode">
+        <option value="proxy">Relay through the Mac (works on most sites, still no quality loss)</option>
+        <option value="direct">TV fetches directly (Mac can sleep; some sites block it)</option>
+      </select>
+      <div class="label">Prepared-movie cache limit (GB)</div>
+      <input type="number" id="cacheGb" min="5" max="2000">
+      <label class="row" style="margin-top:12px"><input type="checkbox" id="awake" style="width:auto"> Keep the Mac awake while casting</label>
+      <div class="row" style="margin-top:14px;gap:8px">
+        <button class="pri" id="saveSettings">Save</button>
+        <button id="clearCache">Clear cache</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="sheet hidden" id="sheet"><div class="card" id="sheetBody"></div></div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let S = null, dragging = false, volDragging = false, curPath = null, volHoldUntil = 0;
+
+async function api(path, body) {
+  const opt = body === undefined ? {} : {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)};
+  const r = await fetch(path, opt);
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(j.error || r.statusText);
+  return j;
+}
+function toast(msg, ms = 2600) { const t = $("#toast"); t.textContent = msg; t.classList.remove("hidden"); clearTimeout(t._h); t._h = setTimeout(() => t.classList.add("hidden"), ms); }
+async function act(fn) { try { await fn(); } catch (e) { toast(e.message, 5000); } finally { poll(); } }
+const fmt = s => { if (s == null || isNaN(s)) return "0:00"; s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), x = s % 60; return (h ? h + ":" + String(m).padStart(2, "0") : m) + ":" + String(x).padStart(2, "0"); };
+const size = b => !b ? "" : b > 1e9 ? (b / 1e9).toFixed(1) + " GB" : (b / 1e6).toFixed(0) + " MB";
+const control = (action, value) => act(() => api("/api/control", {action, value}));
+
+// ---------------------------------------------------------------- state polling
+async function poll() {
+  try { S = await api("/api/state"); render(); } catch (e) { $("#npSub").textContent = "Can't reach Beam on the Mac"; }
+}
+function render() {
+  // devices
+  const sel = $("#device");
+  const opts = (S.devices.length && !S.selected ? `<option value="">Choose a TV…</option>` : "") +
+    (S.devices.map(d => `<option value="${d.uuid}">${esc(d.name)}</option>`).join("") || `<option value="">Searching for TVs…</option>`);
+  if (sel.dataset.v !== opts) { sel.innerHTML = opts; sel.dataset.v = opts; }
+  sel.value = S.selected || "";
+
+  const st = S.status || {}, job = S.job, src = S.source;
+  const playing = st.state === "PLAYING", active = ["PLAYING", "PAUSED", "BUFFERING"].includes(st.state);
+  $("#npTitle").textContent = (active && st.title) || (src && src.title) || "Nothing playing";
+  let sub = !st.connected ? (S.devices.length ? "Not connected to a TV" : "No TV found yet. Is the TV on? You can also add its IP in Settings.") : active ? `${st.state === "BUFFERING" ? "Buffering" : playing ? "Playing" : "Paused"} on ${st.device}` : `Ready · ${st.device}`;
+  $("#npSub").textContent = sub;
+  $("#playBtn").textContent = playing || st.state === "BUFFERING" ? "❚❚" : "▶";
+
+  // preparing a local file
+  const prep = job && job.state === "preparing";
+  $("#prep").classList.toggle("hidden", !prep);
+  if (prep) {
+    $("#prepText").textContent = `Preparing for the TV… ${Math.round(job.progress * 100)}% (picture is copied as-is, not re-encoded)`;
+    $("#prepBar").style.width = (job.progress * 100) + "%";
+  }
+  const err = (job && job.state === "error" && job.error !== "Cancelled" && job.error) || st.error;
+  $("#errBox").classList.toggle("hidden", !err);
+  $("#errBox").textContent = err || "";
+
+  // progress
+  const dur = st.duration || 0;
+  if (!dragging) {
+    $("#seek").value = dur ? Math.round((st.time || 0) / dur * 1000) : 0;
+    $("#tCur").textContent = fmt(st.time);
+  }
+  $("#tDur").textContent = dur ? fmt(dur) : "–:––";
+  if (!volDragging && Date.now() > volHoldUntil && st.volume != null) {
+    $("#vol").value = Math.round(st.volume * 100);
+    $("#volNum").textContent = Math.round(st.volume * 100);
+  }
+  $("#muteBtn").textContent = st.muted ? "🔇" : "🔊";
+
+  // tracks
+  const tracks = (st.tracks || []);
+  const aud = tracks.filter(t => t.type === "AUDIO"), txt = tracks.filter(t => t.type === "TEXT");
+  const activeAudio = aud.filter(t => t.active).map(t => t.id), activeText = txt.filter(t => t.active).map(t => t.id);
+  $("#audioWrap").classList.toggle("hidden", aud.length < 2 || !active);
+  $("#audioChips").innerHTML = aud.map((t, i) => `<button class="chip ${t.active || (!activeAudio.length && i === 0) ? "on" : ""}" data-a="${t.id}">${esc(t.name || t.language || "Track " + (i + 1))}</button>`).join("");
+  $("#subWrap").classList.toggle("hidden", !txt.length || !active);
+  $("#subChips").innerHTML = `<button class="chip ${activeText.length ? "" : "on"}" data-s="">Off</button>` +
+    txt.map(t => `<button class="chip ${t.active ? "on" : ""}" data-s="${t.id}">${esc(t.name || t.language)}</button>`).join("");
+  $("#audioChips").onclick = e => { const b = e.target.closest("[data-a]"); if (b) control("tracks", [+b.dataset.a, ...activeText]); };
+  $("#subChips").onclick = e => { const b = e.target.closest("[data-s]"); if (b) control("tracks", [...activeAudio, ...(b.dataset.s ? [+b.dataset.s] : [])]); };
+
+  renderPages();
+  $("#knownHosts").textContent = S.settings.known_hosts.length ? "Remembered TV addresses: " + S.settings.known_hosts.join(", ") : "";
+  // settings (fill once)
+  if (!$("#folders").dataset.filled) {
+    $("#folders").value = S.settings.media_folders.join("\n");
+    $("#cacheGb").value = S.settings.cache_limit_gb;
+    $("#webMode").value = S.settings.web_mode;
+    $("#awake").checked = S.settings.keep_mac_awake;
+    $("#phoneLink").textContent = $("#phoneLink").href = S.phone_url;
+    $("#folders").dataset.filled = 1;
+  }
+}
+
+// ---------------------------------------------------------------- websites
+let pagesSig = "";
+function renderPages() {
+  const sig = JSON.stringify(S.pages);
+  if (sig === pagesSig) return; pagesSig = sig;
+  if (!S.pages.length) { $("#pages").innerHTML = `<div class="note">No website videos yet. Play a video on any site in Chrome (with the Beam extension installed) and it shows up here.</div>`; return; }
+  $("#pages").innerHTML = S.pages.map(p => `
+    <div class="card"><div class="title ell">${esc(p.title || p.url)}</div>
+    <div class="sub ell">${esc(p.url)}${p.subs ? ` · ${p.subs} subtitle file(s)` : ""}</div>
+    <div class="list">${p.items.slice().reverse().map(i => `
+      <div class="item" data-id="${i.id}">
+        <span class="badge ${i.kind === "file" ? "" : "g"}">${i.kind === "hls" ? "HLS" : i.kind === "dash" ? "DASH" : "FILE"}</span>
+        <div class="grow"><div class="ell">${esc(i.label || decodeURIComponent(i.url.split("?")[0].split("/").pop()) || i.url)}</div>
+        <div class="sub ell">${esc(size(i.size))} ${esc(new URL(i.url).hostname)}</div></div>
+        <button class="pri">Cast</button>
+      </div>`).join("")}</div></div>`).join("");
+}
+$("#pages").onclick = e => {
+  const it = e.target.closest("[data-id]"); if (!it) return;
+  act(async () => { toast("Sending to TV…"); await api("/api/web/play", {id: it.dataset.id}); });
+};
+$("#linkBtn").onclick = () => {
+  const url = $("#linkIn").value.trim(); if (!url) return;
+  act(async () => { toast("Finding the video…", 8000); const r = await api("/api/web/resolve", {url}); toast("Casting " + r.title); });
+};
+
+// ---------------------------------------------------------------- files
+async function loadDir(path) {
+  try {
+    const d = await api("/api/browse" + (path ? "?path=" + encodeURIComponent(path) : ""));
+    curPath = d.path;
+    $("#crumb").textContent = d.path ? d.path.replace(/^\/Users\/[^/]+/, "~") : "Media folders";
+    $("#upBtn").disabled = !d.path;
+    $("#upBtn").dataset.parent = d.parent || "";
+    $("#files").innerHTML = d.dirs.map(x => `<div class="item" data-dir="${esc(x.path)}"><span>📁</span><div class="grow ell">${esc(x.name)}</div><span class="sub">›</span></div>`).join("") +
+      d.files.map(x => `<div class="item" data-file="${esc(x.path)}"><span>🎬</span><div class="grow"><div class="ell">${esc(x.name)}</div><div class="sub">${size(x.size)}</div></div></div>`).join("") ||
+      `<div class="note">No videos here.</div>`;
+  } catch (e) { toast(e.message, 5000); }
+}
+$("#files").onclick = e => {
+  const d = e.target.closest("[data-dir]"), f = e.target.closest("[data-file]");
+  if (d) loadDir(d.dataset.dir); else if (f) openFile(f.dataset.file);
+};
+$("#upBtn").onclick = () => loadDir($("#upBtn").dataset.parent || null);
+
+async function openFile(path) {
+  showSheet(`<div class="sub">Reading tracks…</div>`);
+  let i;
+  try { i = await api("/api/local/probe", {path}); } catch (e) { showSheet(`<div class="err">${esc(e.message)}</div><button style="margin-top:10px" onclick="hideSheet()">Close</button>`); return; }
+  const v = i.video || {};
+  const res = v.height ? (v.height >= 2000 ? "4K" : v.height >= 1000 ? "1080p" : v.height + "p") : "";
+  const audio = i.audios.map((a, n) => `<div class="item"><div class="grow"><div>${esc(langName(a.lang) || "Track " + (n + 1))}${a.title ? " – " + esc(a.title) : ""}</div>
+    <div class="sub">${esc(a.codec.toUpperCase())} ${a.channels || ""}ch${a.default ? " · default" : ""}</div></div>
+    ${a.ok ? `<span class="badge g">Original</span>` : `<span class="badge y">→ DD+ (audio only)</span>`}</div>`).join("") || `<div class="sub">No audio</div>`;
+  const subs = [...i.subs.map(s => `<div class="item"><div class="grow">${esc(langName(s.lang) || "Subtitle")}${s.title ? " – " + esc(s.title) : ""}${s.forced ? " (forced)" : ""}<div class="sub">${esc(s.codec)}</div></div>${s.text ? `<span class="badge g">Yes</span>` : `<span class="badge">Image subs – not supported</span>`}</div>`),
+    ...i.external_subs.map(s => `<div class="item"><div class="grow">${esc(s.name)}<div class="sub">external file</div></div><span class="badge g">Yes</span></div>`)].join("") || `<div class="sub">None</div>`;
+  const how = i.mode === "direct" ? "Plays the original file directly." : "Repackaged for the TV first: the picture is copied bit-for-bit (no re-encoding), every audio track stays switchable.";
+  showSheet(`
+    <div class="title">${esc(i.name)}</div>
+    <div class="sub">${esc([res, v.codec && v.codec.toUpperCase(), v.hdr ? "HDR" : "", fmt(i.duration), size(i.size)].filter(Boolean).join(" · "))}</div>
+    ${i.problems.length ? `<div class="err">${esc(i.problems.join("; "))}</div>` : `<div class="note" style="margin-top:10px">${how}</div>`}
+    <div class="label">Audio tracks</div><div class="list">${audio}</div>
+    <div class="label">Subtitles</div><div class="list">${subs}</div>
+    <div class="row" style="margin-top:14px;flex-wrap:wrap">
+      ${i.resume ? `<button class="pri" id="resumeBtn">Resume from ${fmt(i.resume)}</button><button id="startBtn">Play from start</button>` : `<button class="pri" id="startBtn">Play on TV</button>`}
+      <button class="ghost" onclick="hideSheet()">Cancel</button>
+    </div>`);
+  const play = start => act(async () => { hideSheet(); await api("/api/local/play", {path, start}); toast(i.mode === "direct" ? "Starting…" : "Preparing… it starts automatically"); });
+  if (i.playable) {
+    $("#startBtn").onclick = () => play(0);
+    if (i.resume) $("#resumeBtn").onclick = () => play(i.resume);
+  } else { $("#startBtn").disabled = true; }
+}
+const LN = {eng:"English",hin:"Hindi",tam:"Tamil",tel:"Telugu",mal:"Malayalam",kan:"Kannada",ben:"Bengali",mar:"Marathi",jpn:"Japanese",kor:"Korean",spa:"Spanish",fre:"French",fra:"French",ger:"German",deu:"German",ita:"Italian",chi:"Chinese",zho:"Chinese",rus:"Russian",por:"Portuguese",ara:"Arabic",urd:"Urdu",pan:"Punjabi",guj:"Gujarati",en:"English",hi:"Hindi",ja:"Japanese"};
+const langName = c => c && c !== "und" ? (LN[c.toLowerCase()] || c.toUpperCase()) : "";
+function showSheet(html) { $("#sheetBody").innerHTML = html; $("#sheet").classList.remove("hidden"); }
+function hideSheet() { $("#sheet").classList.add("hidden"); }
+$("#sheet").onclick = e => { if (e.target.id === "sheet") hideSheet(); };
+
+// ---------------------------------------------------------------- controls
+$("#playBtn").onclick = () => control("toggle");
+$("#stopBtn").onclick = () => control("stop");
+document.querySelectorAll("[data-rel]").forEach(b => b.onclick = () => control("rel", +b.dataset.rel));
+const seek = $("#seek");
+seek.oninput = () => { dragging = true; const d = S?.status?.duration || 0; $("#tCur").textContent = fmt(seek.value / 1000 * d); };
+seek.onchange = () => { const d = S?.status?.duration || 0; dragging = false; if (d) control("seek", seek.value / 1000 * d); };
+// ---- volume: live number, live updates while sliding (throttled), +/- buttons with hold-to-repeat
+let volTimer = null, volPending = null;
+function setVol(v, final) {
+  v = Math.max(0, Math.min(100, Math.round(v)));
+  $("#vol").value = v; $("#volNum").textContent = v;
+  volHoldUntil = Date.now() + 1500;           // don't let the 1s status poll snap the bar back
+  volPending = v;
+  if (final) { clearTimeout(volTimer); volTimer = null; sendVol(); return; }
+  if (!volTimer) volTimer = setTimeout(() => { volTimer = null; sendVol(); }, 120);
+}
+function sendVol() {
+  if (volPending == null) return;
+  const v = volPending; volPending = null;
+  api("/api/control", {action: "volume", value: v / 100}).catch(e => toast(e.message));
+}
+$("#vol").oninput = () => { volDragging = true; setVol(+$("#vol").value); };
+$("#vol").onchange = () => { volDragging = false; setVol(+$("#vol").value, true); };
+document.querySelectorAll("[data-vstep]").forEach(b => {
+  let hold = null, rep = null;
+  const step = () => setVol(+$("#vol").value + +b.dataset.vstep);
+  const stop = () => { clearTimeout(hold); clearInterval(rep); hold = rep = null; };
+  b.addEventListener("pointerdown", e => {
+    e.preventDefault(); step();
+    hold = setTimeout(() => { rep = setInterval(step, 110); }, 400);
+  });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(ev => b.addEventListener(ev, stop));
+  b.addEventListener("contextmenu", e => e.preventDefault());
+});
+$("#muteBtn").onclick = () => control("mute", !(S?.status?.muted));
+$("#device").onchange = e => e.target.value && act(() => api("/api/device", {uuid: e.target.value}));
+
+// tabs
+document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
+  document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b));
+  ["web", "files", "settings"].forEach(t => $("#tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+  if (b.dataset.tab === "files" && !$("#files").innerHTML) loadDir(null);
+  if (b.dataset.tab === "settings") drawQR();
+});
+
+// settings
+$("#saveSettings").onclick = () => act(async () => {
+  await api("/api/settings", {media_folders: $("#folders").value.split("\n"), cache_limit_gb: +$("#cacheGb").value || 60,
+    web_mode: $("#webMode").value, keep_mac_awake: $("#awake").checked});
+  toast("Saved"); $("#files").innerHTML = "";
+});
+$("#tvIpBtn").onclick = () => act(async () => {
+  const ip = $("#tvIp").value.trim(); if (!ip) return;
+  await api("/api/settings", {tv_ip: ip}); toast("Looking for the TV at " + ip + "…"); $("#tvIp").value = "";
+});
+$("#clearCache").onclick = () => act(async () => { await api("/api/settings", {clear_cache: true}); toast("Cache cleared"); });
+function drawQR() {
+  if (!S || $("#qr").dataset.done) return;
+  const s = document.createElement("script");
+  s.src = "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js";
+  s.onload = () => { new QRCode($("#qr"), {text: S.phone_url, width: 180, height: 180}); $("#qr").dataset.done = 1; };
+  document.head.appendChild(s);
+}
+
+// keyboard shortcuts on the Mac
+document.addEventListener("keydown", e => {
+  if (["INPUT", "TEXTAREA", "SELECT"].includes(document.activeElement.tagName)) return;
+  if (e.code === "Space") { e.preventDefault(); control("toggle"); }
+  else if (e.key === "ArrowLeft") control("rel", e.shiftKey ? -30 : -10);
+  else if (e.key === "ArrowRight") control("rel", e.shiftKey ? 30 : 10);
+  else if (e.key === "ArrowUp") { e.preventDefault(); setVol(+$("#vol").value + (e.shiftKey ? 5 : 1)); }
+  else if (e.key === "ArrowDown") { e.preventDefault(); setVol(+$("#vol").value - (e.shiftKey ? 5 : 1)); }
+});
+
+poll();
+setInterval(() => { if (!document.hidden) poll(); }, 1000);
+</script>
+</body>
+</html>

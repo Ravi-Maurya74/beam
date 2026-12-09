@@ -1,0 +1,479 @@
+2026-12-09 01:25:05,154 INFO beam.cast: Looking for TVs on the network… (known TV addresses: ['192.168.1.64'])
+2026-12-09 01:25:05,246 WARNING zeroconf: Error with socket 5 (('10.5.0.2', 5353))): [Errno 65] No route to host
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/selector_events.py", line 1278, in sendto
+    self._sock.sendto(data, addr)
+OSError: [Errno 65] No route to host
+2026-12-09 01:25:05,248 WARNING zeroconf: Error with socket 7 (('192.168.1.63', 5353))): [Errno 65] No route to host
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/selector_events.py", line 1278, in sendto
+    self._sock.sendto(data, addr)
+OSError: [Errno 65] No route to host
+2026-12-09 01:25:13,198 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:25:28,245 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:25:43,322 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:25:58,398 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:26:13,471 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:26:28,548 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:26:43,622 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:26:58,696 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:27:13,770 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:27:28,844 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:27:43,855 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 01:28:08,023 INFO beam.cast: Looking for TVs on the network… (known TV addresses: ['192.168.1.64'])
+2026-12-09 01:28:08,169 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-09 01:28:08,569 INFO beam.cast: Connected to Living room
+2026-12-09 01:28:45,323 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-09 12:26:39,089 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-09 18:29:46,291 WARNING zeroconf: Error with socket 6 (('10.5.0.2', 5353))): [Errno 49] Can't assign requested address
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/selector_events.py", line 1278, in sendto
+    self._sock.sendto(data, addr)
+OSError: [Errno 49] Can't assign requested address
+2026-12-09 18:51:42,859 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-09 18:51:47,489 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 225, in api_play_web
+    await self._cast_web(item, page, title, data.get("mode") or self.config["web_mode"],
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 253, in _cast_web
+    await asyncio.to_thread(self.caster.load, url, ctype, title=title, duration=duration,
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 226, in load
+    self.dmr.play_media(url, content_type, title=title, thumb=thumb,
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 439, in play_media
+    self._send_start_play_media(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 548, in _send_start_play_media
+    self.send_message(msg, inc_session_id=True, callback_function=callback_function)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 148, in send_message
+    self.launch(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 97, in launch
+    self._socket_client.receiver_controller.launch_app(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 168, in launch_app
+    self.update_status(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 151, in update_status
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 167, in send_message
+    self.send_message_nocheck(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 186, in send_message_nocheck
+    self._message_func(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 912, in send_platform_message
+    return self.send_message(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 853, in _send_message_locked
+    self._ensure_channel_connected(destination_id)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 970, in _ensure_channel_connected
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 885, in _send_message_locked
+    raise NotConnected(f"Chromecast {self.host}:{self.port} is connecting...")
+pychromecast.error.NotConnected: Chromecast 192.168.1.64:8009 is connecting...
+2026-12-09 18:51:54,605 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 225, in api_play_web
+    await self._cast_web(item, page, title, data.get("mode") or self.config["web_mode"],
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 253, in _cast_web
+    await asyncio.to_thread(self.caster.load, url, ctype, title=title, duration=duration,
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 226, in load
+    self.dmr.play_media(url, content_type, title=title, thumb=thumb,
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 439, in play_media
+    self._send_start_play_media(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 548, in _send_start_play_media
+    self.send_message(msg, inc_session_id=True, callback_function=callback_function)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 148, in send_message
+    self.launch(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 97, in launch
+    self._socket_client.receiver_controller.launch_app(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 168, in launch_app
+    self.update_status(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 151, in update_status
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 167, in send_message
+    self.send_message_nocheck(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 186, in send_message_nocheck
+    self._message_func(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 912, in send_platform_message
+    return self.send_message(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 853, in _send_message_locked
+    self._ensure_channel_connected(destination_id)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 970, in _ensure_channel_connected
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 885, in _send_message_locked
+    raise NotConnected(f"Chromecast {self.host}:{self.port} is connecting...")
+pychromecast.error.NotConnected: Chromecast 192.168.1.64:8009 is connecting...
+2026-12-09 18:52:24,364 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 225, in api_play_web
+    await self._cast_web(item, page, title, data.get("mode") or self.config["web_mode"],
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 253, in _cast_web
+    await asyncio.to_thread(self.caster.load, url, ctype, title=title, duration=duration,
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 226, in load
+    self.dmr.play_media(url, content_type, title=title, thumb=thumb,
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 439, in play_media
+    self._send_start_play_media(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 548, in _send_start_play_media
+    self.send_message(msg, inc_session_id=True, callback_function=callback_function)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 148, in send_message
+    self.launch(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 97, in launch
+    self._socket_client.receiver_controller.launch_app(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 168, in launch_app
+    self.update_status(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 151, in update_status
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 167, in send_message
+    self.send_message_nocheck(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 186, in send_message_nocheck
+    self._message_func(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 912, in send_platform_message
+    return self.send_message(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 853, in _send_message_locked
+    self._ensure_channel_connected(destination_id)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 970, in _ensure_channel_connected
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 885, in _send_message_locked
+    raise NotConnected(f"Chromecast {self.host}:{self.port} is connecting...")
+pychromecast.error.NotConnected: Chromecast 192.168.1.64:8009 is connecting...
+2026-12-09 18:52:27,351 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 225, in api_play_web
+    await self._cast_web(item, page, title, data.get("mode") or self.config["web_mode"],
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 253, in _cast_web
+    await asyncio.to_thread(self.caster.load, url, ctype, title=title, duration=duration,
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 226, in load
+    self.dmr.play_media(url, content_type, title=title, thumb=thumb,
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 439, in play_media
+    self._send_start_play_media(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 548, in _send_start_play_media
+    self.send_message(msg, inc_session_id=True, callback_function=callback_function)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 148, in send_message
+    self.launch(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 97, in launch
+    self._socket_client.receiver_controller.launch_app(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 168, in launch_app
+    self.update_status(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 151, in update_status
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 167, in send_message
+    self.send_message_nocheck(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 186, in send_message_nocheck
+    self._message_func(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 912, in send_platform_message
+    return self.send_message(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 853, in _send_message_locked
+    self._ensure_channel_connected(destination_id)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 970, in _ensure_channel_connected
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 885, in _send_message_locked
+    raise NotConnected(f"Chromecast {self.host}:{self.port} is connecting...")
+pychromecast.error.NotConnected: Chromecast 192.168.1.64:8009 is connecting...
+2026-12-09 18:52:29,894 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 225, in api_play_web
+    await self._cast_web(item, page, title, data.get("mode") or self.config["web_mode"],
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 253, in _cast_web
+    await asyncio.to_thread(self.caster.load, url, ctype, title=title, duration=duration,
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 226, in load
+    self.dmr.play_media(url, content_type, title=title, thumb=thumb,
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 439, in play_media
+    self._send_start_play_media(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 548, in _send_start_play_media
+    self.send_message(msg, inc_session_id=True, callback_function=callback_function)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 148, in send_message
+    self.launch(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 97, in launch
+    self._socket_client.receiver_controller.launch_app(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 168, in launch_app
+    self.update_status(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 151, in update_status
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 167, in send_message
+    self.send_message_nocheck(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 186, in send_message_nocheck
+    self._message_func(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 912, in send_platform_message
+    return self.send_message(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 853, in _send_message_locked
+    self._ensure_channel_connected(destination_id)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 970, in _ensure_channel_connected
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 885, in _send_message_locked
+    raise NotConnected(f"Chromecast {self.host}:{self.port} is connecting...")
+pychromecast.error.NotConnected: Chromecast 192.168.1.64:8009 is connecting...
+2026-12-09 18:52:33,111 WARNING pychromecast.controllers: STOP command requested but no session is active.
+2026-12-09 18:52:33,115 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 126, in control
+    await asyncio.to_thread(self.caster.control, data["action"], data.get("value"))
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 242, in control
+    mc.stop()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 642, in stop
+    response_handler.wait_response()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/response_handler.py", line 57, in wait_response
+    raise RequestFailed(self._request)
+pychromecast.error.RequestFailed: Failed to execute stop.
+2026-12-09 18:52:34,258 WARNING pychromecast.controllers: STOP command requested but no session is active.
+2026-12-09 18:52:34,259 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 126, in control
+    await asyncio.to_thread(self.caster.control, data["action"], data.get("value"))
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 242, in control
+    mc.stop()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 642, in stop
+    response_handler.wait_response()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/response_handler.py", line 57, in wait_response
+    raise RequestFailed(self._request)
+pychromecast.error.RequestFailed: Failed to execute stop.
+2026-12-09 18:52:34,808 WARNING pychromecast.controllers: STOP command requested but no session is active.
+2026-12-09 18:52:34,808 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 126, in control
+    await asyncio.to_thread(self.caster.control, data["action"], data.get("value"))
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 242, in control
+    mc.stop()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 642, in stop
+    response_handler.wait_response()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/response_handler.py", line 57, in wait_response
+    raise RequestFailed(self._request)
+pychromecast.error.RequestFailed: Failed to execute stop.
+2026-12-09 18:52:35,009 WARNING pychromecast.controllers: STOP command requested but no session is active.
+2026-12-09 18:52:35,010 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 126, in control
+    await asyncio.to_thread(self.caster.control, data["action"], data.get("value"))
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 242, in control
+    mc.stop()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 642, in stop
+    response_handler.wait_response()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/response_handler.py", line 57, in wait_response
+    raise RequestFailed(self._request)
+pychromecast.error.RequestFailed: Failed to execute stop.
+2026-12-09 18:52:41,607 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 225, in api_play_web
+    await self._cast_web(item, page, title, data.get("mode") or self.config["web_mode"],
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 253, in _cast_web
+    await asyncio.to_thread(self.caster.load, url, ctype, title=title, duration=duration,
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/asyncio/threads.py", line 25, in to_thread
+    return await loop.run_in_executor(None, func_call)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/homebrew/Cellar/python@3.12/3.12.16/Frameworks/Python.framework/Versions/3.12/lib/python3.12/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 226, in load
+    self.dmr.play_media(url, content_type, title=title, thumb=thumb,
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 439, in play_media
+    self._send_start_play_media(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/media.py", line 548, in _send_start_play_media
+    self.send_message(msg, inc_session_id=True, callback_function=callback_function)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 148, in send_message
+    self.launch(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 97, in launch
+    self._socket_client.receiver_controller.launch_app(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 168, in launch_app
+    self.update_status(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/receiver.py", line 151, in update_status
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 167, in send_message
+    self.send_message_nocheck(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/controllers/__init__.py", line 186, in send_message_nocheck
+    self._message_func(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 912, in send_platform_message
+    return self.send_message(
+           ^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 853, in _send_message_locked
+    self._ensure_channel_connected(destination_id)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 970, in _ensure_channel_connected
+    self.send_message(
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 820, in send_message
+    sent = self._send_message_locked(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/socket_client.py", line 885, in _send_message_locked
+    raise NotConnected(f"Chromecast {self.host}:{self.port} is connecting...")
+pychromecast.error.NotConnected: Chromecast 192.168.1.64:8009 is connecting...
+2026-12-09 18:58:27,797 INFO beam.cast: Looking for TVs on the network… (known TV addresses: ['192.168.1.64'])
+2026-12-09 18:58:27,895 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-09 18:58:28,183 INFO beam.cast: Connected to Living room
+2026-12-09 19:00:11,110 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-09 19:03:51,604 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 331, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-09 19:09:42,104 INFO beam.local: ffmpeg: ffmpeg -hide_banner -nostdin -v error -y -i /Users/rahulmaurya/Movies/Despicable.Me.4.2024.1080p.HDTS.Multi.Audio.x264.COLLECTiVE/Despicable.Me.4.2024.1080p.HDTS.Multi.Audio.x264.COLLECTiVE.mkv -map 0:0 -c:v copy -map 0:1 -c:a:0 copy -map 0:2 -c:a:1 copy -map 0:3 -c:a:2 copy -map 0:4 -c:a:3 copy -f hls -hls_time 6 -hls_playlist_type vod -hls_segment_type fmp4 -hls_flags independent_segments -master_pl_name master.m3u8 -hls_fmp4_init_filename init.mp4 -hls_segment_filename /Users/rahulmaurya/Library/Caches/Beam/3f3a8118aecd0ddf4bdebd2b645c1016/%v/seg%05d.m4s -var_stream_map v:0,agroup:aud,name:video a:0,agroup:aud,name:a0 a:1,agroup:aud,name:a1 a:2,agroup:aud,name:a2 a:3,agroup:aud,name:a3 -progress pipe:1 -nostats /Users/rahulmaurya/Library/Caches/Beam/3f3a8118aecd0ddf4bdebd2b645c1016/%v/index.m3u8
+2026-12-09 19:10:07,776 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-09 19:11:36,096 INFO beam.local: ffmpeg: ffmpeg -hide_banner -nostdin -v error -y -i /Users/rahulmaurya/Movies/Ratsasan 2018 Hindi 1080p WEBRip x264 AC3 ESubs - LOKiHD - Telly/Ratsasan 2018 Hindi 1080p WEBRip x264 AC3 ESubs - LOKiHD - Telly.mkv -map 0:0 -c:v copy -map 0:1 -c:a:0 copy -f hls -hls_time 6 -hls_playlist_type vod -hls_segment_type fmp4 -hls_flags independent_segments -master_pl_name master.m3u8 -hls_fmp4_init_filename init.mp4 -hls_segment_filename /Users/rahulmaurya/Library/Caches/Beam/5d932ee0dca7d32b2a43e492017cffed/%v/seg%05d.m4s -var_stream_map v:0,agroup:aud,name:video a:0,agroup:aud,name:a0 -progress pipe:1 -nostats /Users/rahulmaurya/Library/Caches/Beam/5d932ee0dca7d32b2a43e492017cffed/%v/index.m3u8 -map 0:2 -c:s webvtt /Users/rahulmaurya/Library/Caches/Beam/5d932ee0dca7d32b2a43e492017cffed/subs/s0.vtt
+2026-12-09 19:18:12,732 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 331, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-09 19:23:32,548 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 81, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 331, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-09 19:31:51,213 INFO beam.cast: Reconnecting to the TV…
+2026-12-09 19:32:16,045 ERROR pychromecast.socket_client: [Living room(192.168.1.64):8009] Failed to connect: [Errno 60] Operation timed out. aborting due to stop signal.
+2026-12-09 19:32:21,290 WARNING pychromecast.dial: Failed to determine cast type for host 192.168.1.64 (<urlopen error timed out>) (services:{HostServiceInfo(host='192.168.1.64', port=8009), MDNSServiceInfo(name='Smart-TV-Pro-55ec15fea8f400507d8075bc2384f62f._googlecast._tcp.local.')})
+2026-12-09 19:32:36,299 WARNING beam.cast: Reconnect failed: Execution of wait timed out after 15 s.
