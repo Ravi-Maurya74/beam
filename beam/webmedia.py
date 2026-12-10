@@ -94,7 +94,21 @@ class WebMedia:
             await self.http.close()
 
     # ---------------- captures from the extension ----------------
-    def add_captures(self, page_url: str, page_title: str, items: list[dict]) -> None:
+    def clear(self, page_url: str | None = None) -> None:
+        if page_url:
+            self.pages.pop(page_url, None)
+        else:
+            self.pages.clear()
+
+    def add_captures(self, page_url: str, page_title: str, items: list[dict], moved_from: str | None = None) -> None:
+        if moved_from and moved_from in self.pages:
+            # the extension re-filed these under the page the site switched to
+            urls = {i.get("url") for i in items}
+            old = self.pages[moved_from]
+            old["items"] = [i for i in old["items"] if i["url"] not in urls]
+            old["subs"] = [s for s in old.get("subs", []) if s["url"] not in urls]
+            if not old["items"]:
+                self.pages.pop(moved_from, None)
         page = self.pages.setdefault(page_url, {"url": page_url, "title": page_title, "items": []})
         page["title"] = page_title or page["title"]
         page["ts"] = time.time()
@@ -109,7 +123,7 @@ class WebMedia:
                 "id": secrets.token_urlsafe(8), "url": it["url"], "kind": kind,
                 "contentType": it.get("contentType", ""), "size": it.get("size"),
                 "headers": clean_headers(it.get("headers")), "label": it.get("label") or "",
-                "subs": it.get("subs") or [],
+                "subs": it.get("subs") or [], "found": time.time(),
             })
             known.add(it["url"])
         # attach subtitle files found on the page to every video on it
@@ -127,7 +141,8 @@ class WebMedia:
         pages = sorted(self.pages.values(), key=lambda p: p.get("ts", 0), reverse=True)
         return [{"url": p["url"], "title": p["title"], "ts": p.get("ts"),
                  "subs": len(p.get("subs", [])),
-                 "items": [{k: i[k] for k in ("id", "url", "kind", "size", "label")} for i in p["items"]]}
+                 "sub_names": [s.get("label") or s["url"].split("?")[0].rsplit("/", 1)[-1] for s in p.get("subs", [])][:12],
+                 "items": [{k: i.get(k) for k in ("id", "url", "kind", "size", "label", "found")} for i in p["items"]]}
                 for p in pages if p["items"]]
 
     def find_item(self, item_id: str) -> tuple[dict, dict] | None:

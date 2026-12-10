@@ -55,6 +55,10 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#000;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:10;max-width:90%}
 #qr{background:#fff;padding:10px;border-radius:10px;width:max-content;margin:8px 0}
 a{color:var(--acc)}
+.tbtns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.tbtns button{padding:6px 11px;font-size:13px}
+.trow{display:flex;gap:10px;color:var(--dim);font-size:12px;margin-top:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.tabs button{padding:9px 6px}
 .vol{display:flex;align-items:center;gap:8px;margin-top:8px}
 .vol button{padding:6px 10px}
 .vol .vstep{width:42px;height:38px;font-size:20px;line-height:1;padding:0;touch-action:manipulation;user-select:none;-webkit-user-select:none}
@@ -98,12 +102,17 @@ a{color:var(--acc)}
       <button class="vstep" data-vstep="1" title="Volume up (hold to repeat)">+</button>
       <span id="volNum" class="volnum">–</span>
     </div>
+    <div class="row" style="margin-top:8px;gap:8px">
+      <button class="chip" id="hpBtn" style="white-space:nowrap">🎧 Headphones mode: Off</button>
+      <span class="sub" id="hpNote"></span>
+    </div>
     <div id="audioWrap" class="hidden"><div class="label">Audio</div><div class="chips" id="audioChips"></div></div>
     <div id="subWrap" class="hidden"><div class="label">Subtitles</div><div class="chips" id="subChips"></div></div>
   </div>
 
   <div class="tabs">
     <button data-tab="web" class="on">Websites</button>
+    <button data-tab="torrents">Torrents</button>
     <button data-tab="files">My files</button>
     <button data-tab="settings">Settings</button>
   </div>
@@ -118,6 +127,18 @@ a{color:var(--acc)}
       <div class="sub" style="margin-top:8px">Or open any video site in Chrome on your Mac. The Beam extension finds the videos on that page and lists them here.</div>
     </div>
     <div id="pages"></div>
+  </section>
+
+  <!-- Torrents -->
+  <section id="tab-torrents" class="hidden">
+    <div class="card">
+      <div class="row">
+        <input type="text" id="magnetIn" placeholder="Paste a magnet link or .torrent link">
+        <button class="pri" id="magnetBtn">Add</button>
+      </div>
+      <div class="sub" style="margin-top:8px">Beam downloads only the video you pick, in playback order, so it starts in seconds. Right-click a magnet link in Chrome and choose <b>Stream on TV with Beam</b> to add it from a website.</div>
+    </div>
+    <div id="torrents"></div>
   </section>
 
   <!-- Files -->
@@ -137,6 +158,23 @@ a{color:var(--acc)}
       <div class="sub" style="word-break:break-all"><a id="phoneLink" href="#"></a></div>
     </div>
     <div class="card">
+      <div class="label" style="margin-top:0">Kodi on the TV (for Bluetooth headphones)</div>
+      <div class="sub">The TV's Cast player ignores Bluetooth headphones; Kodi doesn't, and it plays every format directly. On the TV, open Kodi → Settings → Services → Control and turn on <b>Allow remote control via HTTP</b> (note the port, username and password there). Then fill this in. Kodi must be open on the TV when you play something.</div>
+      <div class="row" style="margin-top:8px;gap:6px">
+        <input type="text" id="kHost" placeholder="TV IP, e.g. 192.168.1.64" style="flex:2">
+        <input type="number" id="kPort" placeholder="8080" style="flex:1">
+      </div>
+      <div class="row" style="margin-top:6px;gap:6px">
+        <input type="text" id="kUser" placeholder="Username (kodi)" autocomplete="off">
+        <input type="password" id="kPass" placeholder="Password" autocomplete="new-password">
+      </div>
+      <div class="row" style="margin-top:8px;gap:8px">
+        <button class="pri" id="kSave">Test &amp; save</button>
+        <button id="kRemove" class="hidden">Remove</button>
+        <span class="sub" id="kStatus"></span>
+      </div>
+    </div>
+    <div class="card">
       <div class="label" style="margin-top:0">TV not showing up?</div>
       <div class="sub">Type the TV's IP address (on the TV: Settings → Network &amp; Internet → your Wi-Fi). Beam will then connect to it directly every time.</div>
       <div class="row" style="margin-top:8px"><input type="text" id="tvIp" placeholder="e.g. 192.168.1.23"><button class="pri" id="tvIpBtn">Add</button></div>
@@ -153,6 +191,9 @@ a{color:var(--acc)}
       <div class="label">Prepared-movie cache limit (GB)</div>
       <input type="number" id="cacheGb" min="5" max="2000">
       <label class="row" style="margin-top:12px"><input type="checkbox" id="awake" style="width:auto"> Keep the Mac awake while casting</label>
+      <div class="label">Torrent upload limit (KB/s)</div>
+      <input type="number" id="tUp" min="0" max="100000">
+      <label class="row" style="margin-top:12px"><input type="checkbox" id="tStop" style="width:auto"> Stop sharing a torrent once its video has downloaded</label>
       <div class="row" style="margin-top:14px;gap:8px">
         <button class="pri" id="saveSettings">Save</button>
         <button id="clearCache">Clear cache</button>
@@ -201,12 +242,19 @@ function render() {
   $("#npSub").textContent = sub;
   $("#playBtn").textContent = playing || st.state === "BUFFERING" ? "❚❚" : "▶";
 
-  // preparing a local file
+  // preparing a local file / starting or downloading a torrent
   const prep = job && job.state === "preparing";
-  $("#prep").classList.toggle("hidden", !prep);
+  const tor = src && src.downloaded != null && src.downloaded < 1;
+  const torWait = src && src.status_text;
+  $("#prep").classList.toggle("hidden", !(prep || tor || torWait));
   if (prep) {
     $("#prepText").textContent = `Preparing for the TV… ${Math.round(job.progress * 100)}% (picture is copied as-is, not re-encoded)`;
     $("#prepBar").style.width = (job.progress * 100) + "%";
+  } else if (torWait || tor) {
+    const pct = Math.round((src.downloaded || 0) * 100);
+    $("#prepText").textContent = (torWait ? src.status_text + " · " : "") + `Torrent ${pct}% downloaded · ${speed(src.down_rate)}` +
+      (src.mode === "live" ? " · seeking restarts the stream for a moment" : "");
+    $("#prepBar").style.width = pct + "%";
   }
   const err = (job && job.state === "error" && job.error !== "Cancelled" && job.error) || st.error;
   $("#errBox").classList.toggle("hidden", !err);
@@ -229,21 +277,40 @@ function render() {
   const tracks = (st.tracks || []);
   const aud = tracks.filter(t => t.type === "AUDIO"), txt = tracks.filter(t => t.type === "TEXT");
   const activeAudio = aud.filter(t => t.active).map(t => t.id), activeText = txt.filter(t => t.active).map(t => t.id);
-  $("#audioWrap").classList.toggle("hidden", aud.length < 2 || !active);
-  $("#audioChips").innerHTML = aud.map((t, i) => `<button class="chip ${t.active || (!activeAudio.length && i === 0) ? "on" : ""}" data-a="${t.id}">${esc(t.name || t.language || "Track " + (i + 1))}</button>`).join("");
+  const liveAud = src && src.audio_options;
+  $("#audioWrap").classList.toggle("hidden", (liveAud ? liveAud.length : aud.length) < 2 || !active);
+  if (liveAud) {
+    $("#audioChips").innerHTML = liveAud.map(o => `<button class="chip ${o.active ? "on" : ""}" data-la="${o.index}">${esc(o.label)}</button>`).join("");
+    $("#audioChips").onclick = e => { const b = e.target.closest("[data-la]"); if (b && !b.classList.contains("on")) act(async () => { toast("Switching audio…"); await api("/api/source/audio", {audio: +b.dataset.la}); }); };
+  } else $("#audioChips").innerHTML = aud.map((t, i) => `<button class="chip ${t.active || (!activeAudio.length && i === 0) ? "on" : ""}" data-a="${t.id}">${esc(t.name || t.language || "Track " + (i + 1))}</button>`).join("");
   $("#subWrap").classList.toggle("hidden", !txt.length || !active);
   $("#subChips").innerHTML = `<button class="chip ${activeText.length ? "" : "on"}" data-s="">Off</button>` +
     txt.map(t => `<button class="chip ${t.active ? "on" : ""}" data-s="${t.id}">${esc(t.name || t.language)}</button>`).join("");
-  $("#audioChips").onclick = e => { const b = e.target.closest("[data-a]"); if (b) control("tracks", [+b.dataset.a, ...activeText]); };
+  if (!liveAud) $("#audioChips").onclick = e => { const b = e.target.closest("[data-a]"); if (b) control("tracks", [+b.dataset.a, ...activeText]); };
   $("#subChips").onclick = e => { const b = e.target.closest("[data-s]"); if (b) control("tracks", [...activeAudio, ...(b.dataset.s ? [+b.dataset.s] : [])]); };
 
   renderPages();
+  renderTorrents();
+  const hp = S.settings.headphones_mode;
+  $("#hpBtn").parentElement.classList.toggle("hidden", S.output === "kodi");
+  $("#hpBtn").classList.toggle("on", hp);
+  $("#hpBtn").textContent = "🎧 Headphones mode: " + (hp ? "On" : "Off");
+  $("#hpNote").textContent = hp ? "Stereo audio, so Bluetooth headphones on the TV work" : "";
   $("#knownHosts").textContent = S.settings.known_hosts.length ? "Remembered TV addresses: " + S.settings.known_hosts.join(", ") : "";
   // settings (fill once)
   if (!$("#folders").dataset.filled) {
     $("#folders").value = S.settings.media_folders.join("\n");
     $("#cacheGb").value = S.settings.cache_limit_gb;
     $("#webMode").value = S.settings.web_mode;
+    $("#tUp").value = S.settings.torrent_upload_kbps;
+    const k = S.settings.kodi || {};
+    $("#kHost").value = k.host || (S.settings.known_hosts[0] || "");
+    $("#kPort").value = k.port || 8080;
+    $("#kUser").value = k.user || "kodi";
+    $("#kPass").placeholder = k.host ? "Password (saved)" : "Password";
+    $("#kRemove").classList.toggle("hidden", !k.host);
+    $("#kStatus").textContent = k.host ? "Set up. Pick “(Kodi)” in the TV list at the top." : "";
+    $("#tStop").checked = S.settings.torrent_stop_when_done;
     $("#awake").checked = S.settings.keep_mac_awake;
     $("#phoneLink").textContent = $("#phoneLink").href = S.phone_url;
     $("#folders").dataset.filled = 1;
@@ -252,22 +319,31 @@ function render() {
 
 // ---------------------------------------------------------------- websites
 let pagesSig = "";
+const ago = ts => { if (!ts) return ""; const s = Math.round(Date.now() / 1000 - ts);
+  return s < 60 ? "just now" : s < 3600 ? Math.round(s / 60) + " min ago" : s < 86400 ? Math.round(s / 3600) + " h ago" : Math.round(s / 86400) + " d ago"; };
 function renderPages() {
-  const sig = JSON.stringify(S.pages);
+  const sig = JSON.stringify(S.pages) + Math.floor(Date.now() / 60000);
   if (sig === pagesSig) return; pagesSig = sig;
   if (!S.pages.length) { $("#pages").innerHTML = `<div class="note">No website videos yet. Play a video on any site in Chrome (with the Beam extension installed) and it shows up here.</div>`; return; }
-  $("#pages").innerHTML = S.pages.map(p => `
-    <div class="card"><div class="title ell">${esc(p.title || p.url)}</div>
-    <div class="sub ell">${esc(p.url)}${p.subs ? ` · ${p.subs} subtitle file(s)` : ""}</div>
-    <div class="list">${p.items.slice().reverse().map(i => `
+  $("#pages").innerHTML = `<div class="row between" style="margin:0 2px 8px"><span class="sub">${S.pages.length} page(s), newest first</span><button id="clearPages">Clear list</button></div>` +
+    S.pages.map((p, pi) => `
+    <div class="card">
+      <div class="row between"><div style="min-width:0"><div class="title ell">${esc(p.title || p.url)}</div>
+        <div class="sub ell">${esc(ago(p.ts))} · ${esc(p.url)}</div></div>
+        <button class="ghost" data-delpage="${pi}" title="Remove this page">✕</button></div>
+    ${p.sub_names && p.sub_names.length ? `<div class="sub" style="margin-top:4px">Subtitles: ${p.sub_names.map(esc).join(", ")}</div>` : ""}
+    <div class="list">${p.items.slice().sort((a, b) => (b.found || 0) - (a.found || 0)).map(i => `
       <div class="item" data-id="${i.id}">
         <span class="badge ${i.kind === "file" ? "" : "g"}">${i.kind === "hls" ? "HLS" : i.kind === "dash" ? "DASH" : "FILE"}</span>
         <div class="grow"><div class="ell">${esc(i.label || decodeURIComponent(i.url.split("?")[0].split("/").pop()) || i.url)}</div>
-        <div class="sub ell">${esc(size(i.size))} ${esc(new URL(i.url).hostname)}</div></div>
+        <div class="sub ell">${esc([ago(i.found), size(i.size), new URL(i.url).hostname].filter(Boolean).join(" · "))}</div></div>
         <button class="pri">Cast</button>
       </div>`).join("")}</div></div>`).join("");
 }
 $("#pages").onclick = e => {
+  if (e.target.id === "clearPages") return act(async () => { await api("/api/web/clear", {}); toast("List cleared"); });
+  const del = e.target.closest("[data-delpage]");
+  if (del) return act(() => api("/api/web/clear", {page_url: S.pages[+del.dataset.delpage].url}));
   const it = e.target.closest("[data-id]"); if (!it) return;
   act(async () => { toast("Sending to TV…"); await api("/api/web/play", {id: it.dataset.id}); });
 };
@@ -275,6 +351,58 @@ $("#linkBtn").onclick = () => {
   const url = $("#linkIn").value.trim(); if (!url) return;
   act(async () => { toast("Finding the video…", 8000); const r = await api("/api/web/resolve", {url}); toast("Casting " + r.title); });
 };
+
+// ---------------------------------------------------------------- torrents
+const speed = b => !b ? "0 KB/s" : b > 1e6 ? (b / 1e6).toFixed(1) + " MB/s" : Math.round(b / 1e3) + " KB/s";
+const tOpen = new Set(), tFiles = {};
+let torSig = "";
+function renderTorrents() {
+  const box = $("#torrents");
+  if (S.torrents === null) { box.innerHTML = `<div class="note">Torrent support isn't installed yet. Run <b>./setup.sh</b> again in the beam folder, then restart Beam.</div>`; return; }
+  const list = S.torrents || [];
+  for (const t of list) if (t.has_metadata && !t.selected && !tOpen.has(t.id) && !tFiles[t.id]) { tOpen.add(t.id); loadTFiles(t.id); }
+  const sig = JSON.stringify([list, [...tOpen], tFiles]);
+  if (sig === torSig) return; torSig = sig;
+  if (!list.length) { box.innerHTML = `<div class="note">No torrents yet. Paste a magnet link above.</div>`; return; }
+  box.innerHTML = list.map(t => {
+    const sel = t.selected;
+    const pct = sel ? Math.round(sel.progress * 100) : 0;
+    const files = tOpen.has(t.id) ? (tFiles[t.id] || null) : null;
+    return `<div class="card" data-t="${t.id}">
+      <div class="title ell">${esc(t.name)}</div>
+      <div class="sub">${esc(t.state)}${sel ? " · " + esc(sel.name) : ""}${t.error ? " · " + esc(t.error) : ""}</div>
+      ${sel ? `<div class="bar"><i style="width:${pct}%"></i></div>` : ""}
+      <div class="trow">${sel ? `<span>${pct}% of ${size(sel.size)}</span>` : ""}<span>↓ ${speed(t.down)}</span><span>↑ ${speed(t.up)}</span><span>${t.peers} peers (${t.seeds} seeds)</span></div>
+      <div class="tbtns">
+        ${sel ? `<button class="pri" data-tplay="${sel.index}">▶ Play on TV</button>` : ""}
+        ${t.has_metadata ? `<button data-tfiles>${tOpen.has(t.id) ? "Hide files" : "Choose file"}</button>` : ""}
+        <button data-tpause>${t.paused ? "Resume" : "Pause"}</button>
+        <button data-tdel>Delete</button>
+      </div>
+      ${files ? `<div class="list" style="margin-top:8px">${files.filter(f => f.video).map(f => `
+        <div class="item" data-tplay="${f.index}"><span>🎬</span><div class="grow"><div class="ell">${esc(f.path)}</div>
+        <div class="sub">${size(f.size)}${f.progress ? " · " + Math.round(f.progress * 100) + "% downloaded" : ""}</div></div><button class="pri">Play</button></div>`).join("") ||
+        `<div class="sub">No video files in this torrent.</div>`}</div>` : ""}
+    </div>`;
+  }).join("");
+}
+async function loadTFiles(id) {
+  try { const r = await api(`/api/torrent/${id}/files`); tFiles[id] = r.files; torSig = ""; renderTorrents(); } catch (e) { toast(e.message); }
+}
+$("#torrents").onclick = e => {
+  const card = e.target.closest("[data-t]"); if (!card) return;
+  const id = card.dataset.t;
+  const play = e.target.closest("[data-tplay]");
+  if (play) return act(async () => { await api("/api/torrent/play", {id, index: +play.dataset.tplay}); toast("Starting… the first seconds download first"); tOpen.delete(id); });
+  if (e.target.closest("[data-tfiles]")) { if (tOpen.has(id)) tOpen.delete(id); else { tOpen.add(id); loadTFiles(id); } torSig = ""; renderTorrents(); return; }
+  if (e.target.closest("[data-tpause]")) { const t = S.torrents.find(x => x.id === id); return act(() => api("/api/torrent/action", {id, action: t.paused ? "resume" : "pause"})); }
+  if (e.target.closest("[data-tdel]") && confirm("Delete this torrent and its downloaded files?")) return act(() => api("/api/torrent/action", {id, action: "remove"}));
+};
+$("#magnetBtn").onclick = () => {
+  const source = $("#magnetIn").value.trim(); if (!source) return;
+  act(async () => { await api("/api/torrent/add", {source}); $("#magnetIn").value = ""; toast("Added. Finding the file list…"); });
+};
+setInterval(() => { if (!document.hidden) for (const id of tOpen) loadTFiles(id); }, 4000);
 
 // ---------------------------------------------------------------- files
 async function loadDir(path) {
@@ -303,22 +431,23 @@ async function openFile(path) {
   const res = v.height ? (v.height >= 2000 ? "4K" : v.height >= 1000 ? "1080p" : v.height + "p") : "";
   const audio = i.audios.map((a, n) => `<div class="item"><div class="grow"><div>${esc(langName(a.lang) || "Track " + (n + 1))}${a.title ? " – " + esc(a.title) : ""}</div>
     <div class="sub">${esc(a.codec.toUpperCase())} ${a.channels || ""}ch${a.default ? " · default" : ""}</div></div>
-    ${a.ok ? `<span class="badge g">Original</span>` : `<span class="badge y">→ DD+ (audio only)</span>`}</div>`).join("") || `<div class="sub">No audio</div>`;
-  const subs = [...i.subs.map(s => `<div class="item"><div class="grow">${esc(langName(s.lang) || "Subtitle")}${s.title ? " – " + esc(s.title) : ""}${s.forced ? " (forced)" : ""}<div class="sub">${esc(s.codec)}</div></div>${s.text ? `<span class="badge g">Yes</span>` : `<span class="badge">Image subs – not supported</span>`}</div>`),
+    ${a.ok || S.output === "kodi" ? `<span class="badge g">Original</span>` : `<span class="badge y">${S.settings.headphones_mode ? "→ AAC stereo (headphones)" : "→ DD+ (audio only)"}</span>`}</div>`).join("") || `<div class="sub">No audio</div>`;
+  const subs = [...i.subs.map(s => `<div class="item"><div class="grow">${esc(langName(s.lang) || "Subtitle")}${s.title ? " – " + esc(s.title) : ""}${s.forced ? " (forced)" : ""}<div class="sub">${esc(s.codec)}</div></div>${s.text || S.output === "kodi" ? `<span class="badge g">Yes</span>` : `<span class="badge">Image subs – not supported</span>`}</div>`),
     ...i.external_subs.map(s => `<div class="item"><div class="grow">${esc(s.name)}<div class="sub">external file</div></div><span class="badge g">Yes</span></div>`)].join("") || `<div class="sub">None</div>`;
-  const how = i.mode === "direct" ? "Plays the original file directly." : "Repackaged for the TV first: the picture is copied bit-for-bit (no re-encoding), every audio track stays switchable.";
+  const how = S.output === "kodi" ? "Plays the original file in Kodi on the TV: every audio track and subtitle, nothing converted." :
+    i.mode === "direct" ? "Plays the original file directly." : "Repackaged for the TV first: the picture is copied bit-for-bit (no re-encoding), every audio track stays switchable.";
   showSheet(`
     <div class="title">${esc(i.name)}</div>
     <div class="sub">${esc([res, v.codec && v.codec.toUpperCase(), v.hdr ? "HDR" : "", fmt(i.duration), size(i.size)].filter(Boolean).join(" · "))}</div>
-    ${i.problems.length ? `<div class="err">${esc(i.problems.join("; "))}</div>` : `<div class="note" style="margin-top:10px">${how}</div>`}
+    ${i.problems.length && S.output !== "kodi" ? `<div class="err">${esc(i.problems.join("; "))}</div>` : `<div class="note" style="margin-top:10px">${how}</div>`}
     <div class="label">Audio tracks</div><div class="list">${audio}</div>
     <div class="label">Subtitles</div><div class="list">${subs}</div>
     <div class="row" style="margin-top:14px;flex-wrap:wrap">
       ${i.resume ? `<button class="pri" id="resumeBtn">Resume from ${fmt(i.resume)}</button><button id="startBtn">Play from start</button>` : `<button class="pri" id="startBtn">Play on TV</button>`}
       <button class="ghost" onclick="hideSheet()">Cancel</button>
     </div>`);
-  const play = start => act(async () => { hideSheet(); await api("/api/local/play", {path, start}); toast(i.mode === "direct" ? "Starting…" : "Preparing… it starts automatically"); });
-  if (i.playable) {
+  const play = start => act(async () => { hideSheet(); await api("/api/local/play", {path, start}); toast(S.output === "kodi" ? "Starting in Kodi…" : i.mode === "direct" ? "Starting…" : "Preparing… it starts automatically"); });
+  if (i.playable || S.output === "kodi") {
     $("#startBtn").onclick = () => play(0);
     if (i.resume) $("#resumeBtn").onclick = () => play(i.resume);
   } else { $("#startBtn").disabled = true; }
@@ -328,6 +457,26 @@ const langName = c => c && c !== "und" ? (LN[c.toLowerCase()] || c.toUpperCase()
 function showSheet(html) { $("#sheetBody").innerHTML = html; $("#sheet").classList.remove("hidden"); }
 function hideSheet() { $("#sheet").classList.add("hidden"); }
 $("#sheet").onclick = e => { if (e.target.id === "sheet") hideSheet(); };
+
+// ---------------------------------------------------------------- Kodi setup
+$("#kSave").onclick = () => act(async () => {
+  $("#kStatus").textContent = "Connecting to Kodi…";
+  try {
+    const r = await api("/api/kodi", {host: $("#kHost").value.trim(), port: +$("#kPort").value || 8080,
+      user: $("#kUser").value.trim(), password: $("#kPass").value});
+    $("#kStatus").textContent = "Connected to " + r.version + ". Kodi is now the player.";
+    $("#kPass").value = ""; $("#kRemove").classList.remove("hidden");
+  } catch (e) { $("#kStatus").textContent = ""; throw e; }
+});
+$("#kRemove").onclick = () => act(async () => { await api("/api/kodi", {remove: true}); $("#kStatus").textContent = "Removed"; $("#kRemove").classList.add("hidden"); });
+
+// ---------------------------------------------------------------- headphones mode
+$("#hpBtn").onclick = () => act(async () => {
+  const on = !S.settings.headphones_mode;
+  const r = await api("/api/headphones", {on});
+  toast(on ? (r.restarted ? "Headphones mode on: restarting with stereo audio…" : r.web ? "On. Website videos keep the site's own audio." : "Headphones mode on")
+           : (r.restarted ? "Headphones mode off: restarting with original audio…" : "Headphones mode off"), 4000);
+});
 
 // ---------------------------------------------------------------- controls
 $("#playBtn").onclick = () => control("toggle");
@@ -370,7 +519,7 @@ $("#device").onchange = e => e.target.value && act(() => api("/api/device", {uui
 // tabs
 document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
   document.querySelectorAll("[data-tab]").forEach(x => x.classList.toggle("on", x === b));
-  ["web", "files", "settings"].forEach(t => $("#tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
+  ["web", "torrents", "files", "settings"].forEach(t => $("#tab-" + t).classList.toggle("hidden", t !== b.dataset.tab));
   if (b.dataset.tab === "files" && !$("#files").innerHTML) loadDir(null);
   if (b.dataset.tab === "settings") drawQR();
 });
@@ -378,7 +527,8 @@ document.querySelectorAll("[data-tab]").forEach(b => b.onclick = () => {
 // settings
 $("#saveSettings").onclick = () => act(async () => {
   await api("/api/settings", {media_folders: $("#folders").value.split("\n"), cache_limit_gb: +$("#cacheGb").value || 60,
-    web_mode: $("#webMode").value, keep_mac_awake: $("#awake").checked});
+    web_mode: $("#webMode").value, keep_mac_awake: $("#awake").checked,
+    torrent_upload_kbps: Math.max(0, +$("#tUp").value || 0), torrent_stop_when_done: $("#tStop").checked});
   toast("Saved"); $("#files").innerHTML = "";
 });
 $("#tvIpBtn").onclick = () => act(async () => {
@@ -405,6 +555,7 @@ document.addEventListener("keydown", e => {
 });
 
 poll();
+if (location.hash === "#torrents") document.querySelector('[data-tab="torrents"]').click();
 setInterval(() => { if (!document.hidden) poll(); }, 1000);
 </script>
 </body>

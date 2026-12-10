@@ -52,6 +52,15 @@ LANGS = {
 LANGS_2 = {v[0]: v for v in LANGS.values()}
 
 PIPELINE_VERSION = "1"
+STEREO_OK = {"aac", "mp3", "opus"}  # what Bluetooth headphones on Google TV can take as-is
+
+
+def audio_copy_ok(codec: str, channels: int | None, stereo: bool) -> bool:
+    """Can this audio track go to the TV untouched? In headphones mode only plain stereo can:
+    Google TV won't route surround/Dolby audio from Cast to Bluetooth headphones."""
+    if stereo:
+        return codec in STEREO_OK and (channels or 2) <= 2
+    return codec in AUDIO_OK
 
 
 def lang_info(code: str | None) -> tuple[str, str]:
@@ -115,7 +124,7 @@ async def run(*args: str) -> tuple[int, bytes, bytes]:
     return proc.returncode, out, err
 
 
-async def probe(path: str) -> dict:
+async def probe(path: str, stereo: bool = False) -> dict:
     code, out, err = await run("ffprobe", "-v", "error", "-show_format", "-show_streams",
                                "-of", "json", path)
     if code != 0:
@@ -140,7 +149,7 @@ async def probe(path: str) -> dict:
             audios.append({
                 "index": s["index"], "codec": codec, "channels": s.get("channels"),
                 "lang": tags.get("language"), "title": tags.get("title"),
-                "default": bool(disp.get("default")), "ok": codec in AUDIO_OK,
+                "default": bool(disp.get("default")), "ok": audio_copy_ok(codec, s.get("channels"), stereo),
             })
         elif ctype == "subtitle":
             subs.append({
@@ -226,17 +235,18 @@ class LocalMedia:
 
     def job_id(self, path: str) -> str:
         st = os.stat(path)
-        key = f"{path}|{st.st_size}|{st.st_mtime}|{PIPELINE_VERSION}".encode()
+        hp = "|stereo" if self.config.data.get("headphones_mode") else ""
+        key = f"{path}|{st.st_size}|{st.st_mtime}|{PIPELINE_VERSION}{hp}".encode()
         return hmac.new(self.config["token"].encode(), key, hashlib.sha256).hexdigest()[:32]
 
-    async def prepare(self, path: str) -> Job:
-        if not is_allowed(Path(path), self.config.media_folders):
+    async def prepare(self, path: str, allow_any: bool = False) -> Job:
+        if not allow_any and not is_allowed(Path(path), self.config.media_folders):
             raise PermissionError("That file isn't inside your media folders.")
         jid = self.job_id(path)
         job = self.jobs.get(jid)
         if job and job.state in ("preparing", "ready"):
             return job
-        info = await probe(path)
+        info = await probe(path, stereo=bool(self.config.data.get("headphones_mode")))
         if not info["playable"]:
             raise RuntimeError("Can't play without re-encoding: " + "; ".join(info["problems"]))
         jdir = self.config.cache_dir / jid
@@ -358,6 +368,9 @@ class LocalMedia:
             conv = ""
             if a["ok"]:
                 cmd += [f"-c:a:{i}", "copy"]
+            elif self.config.data.get("headphones_mode"):
+                cmd += [f"-c:a:{i}", "aac", f"-b:a:{i}", "224k", f"-ac:a:{i}", "2"]
+                conv = " → AAC stereo (headphones)"
             elif ch > 2:
                 cmd += [f"-c:a:{i}", "eac3", f"-b:a:{i}", "640k", f"-ac:a:{i}", str(min(ch, 6))]
                 conv = " → DD+ 5.1" if ch >= 6 else " → DD+"

@@ -18,6 +18,10 @@ echo "› Creating Beam's private Python environment…"
 "$PY" -m venv .venv
 ./.venv/bin/pip install -q --upgrade pip
 ./.venv/bin/pip install -q -r requirements.txt
+echo "› Installing torrent support (libtorrent)…"
+if ! ./.venv/bin/pip install -q --only-binary=:all: libtorrent; then
+  echo "  ! Couldn't install libtorrent for this Mac; everything except torrents will work."
+fi
 chmod +x Beam.command install-autostart.sh uninstall-autostart.sh
 
 echo

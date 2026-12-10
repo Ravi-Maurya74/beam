@@ -46,6 +46,15 @@ Beam finds the TV by itself and remembers it. If you have several TVs, pick one 
 
 **Your files:** open the **My files** tab, choose a movie, then **Play on TV**. Before you play, it shows the file's audio tracks and subtitles, and which audio tracks will be converted. MP4s start instantly. MKVs are prepared first; this takes a few seconds to about a minute, depending on how fast the disk is, and the progress bar shows how far along it is. Prepared movies are cached, so playing one again starts instantly and **Resume** continues where you stopped. Set your media folders in **Settings**; the defaults are ~/Movies, ~/Downloads and ~/Desktop.
 
+**Torrents:** paste a magnet link (or a link to a `.torrent` file) into the **Torrents** tab, or right-click a magnet link in Chrome and choose **Stream on TV with Beam**. The extension popup also lists the magnet links on the current page. Pick the episode or movie and Beam downloads only that file, in playback order, so playback starts within seconds; seeking jumps the download to the new spot.
+- MP4 files play as they download, with normal seeking.
+- MKV files play right away with one audio track (switchable; switching restarts the stream at the same spot). Once the file has fully downloaded, press Play again to get every audio track and the embedded subtitles.
+- Subtitle files inside the torrent are offered on the TV.
+- Uploading is limited (Settings → Torrent upload limit, default 100 KB/s) and stops once the video has downloaded. Downloads count towards the cache limit; the oldest are deleted first. Delete a torrent to remove its files right away.
+- Only stream content you have the right to. A VPN on the Mac also covers torrent traffic, since the TV only talks to the Mac.
+
+**Kodi on the TV (Bluetooth headphones):** the TV's Cast player always sends sound to the TV speakers, even with headphones connected. Kodi (free, from the TV's Play Store) is an ordinary TV app, so its sound follows the TV's audio output. To set it up, open Kodi on the TV → Settings → Services → Control, turn on *Allow remote control via HTTP* and set a password. Then in Beam go to Settings → *Kodi on the TV*, enter the TV's IP, port (8080), username and password, and press *Test & save*. Pick "(Kodi)" or "(Cast)" in the TV list at the top. With Kodi, local files and torrents play the original file directly (every audio track, every subtitle including Blu-ray image subtitles, no preparing), and the panel controls everything as before. Kodi has to be open on the TV.
+
 **Phone remote:** go to **Settings → Phone remote** and scan the QR code with your phone (it must be on the same Wi-Fi). Add the page to your home screen so it works like an app.
 
 **Keyboard on the Mac panel:** Space pauses or plays, ←/→ skip 10 s, and Shift+←/→ skip 30 s.

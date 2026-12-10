@@ -13,7 +13,10 @@ from aiohttp import web
 
 from .caster import Caster
 from .config import Config
-from .localmedia import LocalMedia, browse, is_allowed, probe
+from .kodi import Kodi
+from .localmedia import LocalMedia, browse, find_external_subs, is_allowed, probe
+from .torrent_api import TorrentAPI
+from .torrents import TorrentManager
 from .webmedia import WebMedia, b64d, content_type_for, kind_of, srt_to_vtt
 
 log = logging.getLogger("beam")
@@ -35,13 +38,47 @@ class Beam:
         self.caster = Caster(self.config)
         self.local = LocalMedia(self.config)
         self.web = WebMedia(self.config)
+        self.torrents = TorrentManager(self.config)
+        self.tapi = TorrentAPI(self)
+        self.kodi = Kodi(self.config, awake_cb=self.caster._set_awake)
+        self.originals: dict[str, str] = {}  # token -> local file path (for Kodi)
         # what is playing (so the panel can show progress/resume, and to remember positions)
         self.source: dict | None = None
         self.caster.on_status = self._on_status
 
     # ------------------------------------------------------------------ helpers
+    @property
+    def use_kodi(self) -> bool:
+        return self.config.data.get("output") == "kodi" and self.kodi.configured
+
+    @property
+    def player(self):
+        """Where playback goes: the TV's Cast receiver, or Kodi on the TV."""
+        return self.kodi if self.use_kodi else self.caster
+
+    def local_ip(self) -> str:
+        if self.use_kodi:
+            import socket
+            s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+            try:
+                s.connect((self.kodi.settings["host"], 8080))
+                return s.getsockname()[0]
+            except OSError:
+                pass
+            finally:
+                s.close()
+        return self.caster.local_ip_for_device()
+
     def base_url(self) -> str:
-        return f"http://{self.caster.local_ip_for_device()}:{self.config['port']}"
+        return f"http://{self.local_ip()}:{self.config['port']}"
+
+    def original_url(self, path: str) -> str:
+        """A URL for a local file as-is (Kodi plays everything directly)."""
+        import hashlib
+        from urllib.parse import quote
+        tok = hashlib.sha256((self.config["token"] + path).encode()).hexdigest()[:24]
+        self.originals[tok] = path
+        return f"{self.base_url()}/o/{tok}/{quote(Path(path).name)}"
 
     def _on_status(self, st) -> None:
         src = self.source
@@ -72,7 +109,7 @@ class Beam:
     @web.middleware
     async def auth_mw(self, request: web.Request, handler):
         path = request.path
-        public = path.startswith(("/m/", "/f/", "/p/", "/s/")) or path in ("/favicon.ico", "/login")
+        public = path.startswith(("/m/", "/f/", "/p/", "/s/", "/t/", "/lv/", "/ts/", "/o/")) or path in ("/favicon.ico", "/login")
         if not public and not self.trusted(request):
             if path.startswith("/api/"):
                 return web.json_response({"error": "Not authorised. Open the link shown on your Mac."}, status=401)
@@ -96,7 +133,7 @@ class Beam:
         return web.FileResponse(WEB_DIR / "index.html", headers={"Cache-Control": "no-store"})
 
     async def state(self, request):
-        status = await asyncio.to_thread(self.caster.snapshot)
+        status = await asyncio.to_thread(self.player.snapshot)
         src = self.source
         job = None
         if src and src.get("job"):
@@ -104,26 +141,78 @@ class Beam:
             job = j.public() if j else None
         if src and not status.get("duration") and src.get("duration"):
             status["duration"] = src["duration"]
+        torrent_extra = self.tapi.adjust_state(status, src)
+        if src and src.get("mode") == "kodi" and src.get("kind") == "local" and status.get("time"):
+            now = time.time()
+            if now - src.get("saved_at", 0) > 10:
+                src["saved_at"] = now
+                self.config.set_position(src["path"], status["time"], status.get("duration"))
+        devices = self.caster.devices()
+        if self.kodi.configured:
+            for d in devices:
+                d["name"] += " (Cast)"
+            devices.append({"uuid": "kodi", "name": f"{self.kodi.settings.get('name') or 'TV'} (Kodi)"})
+        selected = "kodi" if self.use_kodi else (str(self.caster.selected) if self.caster.selected else None)
         return web.json_response({
-            "devices": self.caster.devices(),
-            "selected": str(self.caster.selected) if self.caster.selected else None,
+            "devices": devices,
+            "selected": selected,
+            "output": "kodi" if self.use_kodi else "cast",
             "status": status,
-            "source": {k: v for k, v in (src or {}).items() if k in ("kind", "title", "path", "page_url")} or None,
+            "source": ({**{k: v for k, v in src.items() if k in ("kind", "title", "path", "page_url", "tid")},
+                        **(torrent_extra or {})} if src else None),
+            "torrents": self.torrents.status() if self.torrents.ses else None,
             "job": job,
             "pages": self.web.list_pages(),
-            "phone_url": f"http://{self.caster.local_ip_for_device()}:{self.config['port']}/?t={self.config['token']}",
+            "phone_url": f"{self.base_url()}/?t={self.config['token']}",
             "settings": {**{k: self.config[k] for k in ("media_folders", "cache_limit_gb", "web_mode", "keep_mac_awake")},
-                         "known_hosts": self.config.data.get("known_hosts") or []},
+                         "torrent_upload_kbps": self.config.data.get("torrent_upload_kbps", 100),
+                         "headphones_mode": bool(self.config.data.get("headphones_mode")),
+                         "torrent_stop_when_done": self.config.data.get("torrent_stop_when_done", True),
+                         "known_hosts": self.config.data.get("known_hosts") or [],
+                         "kodi": {k: v for k, v in (self.config.data.get("kodi") or {}).items() if k != "password"}},
         })
 
     async def select_device(self, request):
         data = await request.json()
-        await asyncio.to_thread(self.caster.select, data["uuid"])
+        if data["uuid"] == "kodi":
+            self.config.set("output", "kodi")
+        else:
+            self.config.set("output", "cast")
+            await asyncio.to_thread(self.caster.select, data["uuid"])
         return web.json_response({"ok": True})
+
+    async def api_kodi(self, request):
+        """Save + test Kodi connection details (or remove them)."""
+        data = await request.json()
+        if data.get("remove"):
+            self.config.set("kodi", None)
+            self.config.set("output", "cast")
+            return web.json_response({"ok": True})
+        old = self.config.data.get("kodi") or {}
+        host = str(data.get("host") or "").strip()
+        if not host:
+            raise ValueError("Enter the TV's IP address.")
+        # name it after the Cast TV at the same address, if any
+        name = next((d["name"] for d in self.caster.devices() if d["host"] == host), None) or "TV"
+        k = {"host": host, "port": int(data.get("port") or 8080), "user": str(data.get("user") or "kodi"),
+             "password": data["password"] if data.get("password") else old.get("password", ""), "name": name}
+        prev = self.config.data.get("kodi")
+        self.config.set("kodi", k)
+        try:
+            version = await asyncio.to_thread(self.kodi.test)
+        except Exception:
+            self.config.set("kodi", prev)
+            raise
+        self.config.set("output", "kodi")
+        return web.json_response({"ok": True, "version": version})
 
     async def control(self, request):
         data = await request.json()
-        await asyncio.to_thread(self.caster.control, data["action"], data.get("value"))
+        src = self.source
+        if src and src.get("mode") == "live" and data["action"] in ("seek", "rel"):
+            await self.tapi.live_seek(data["action"], data.get("value"))
+            return web.json_response({"ok": True})
+        await asyncio.to_thread(self.player.control, data["action"], data.get("value"))
         if data["action"] == "stop":
             self.source = None
         return web.json_response({"ok": True})
@@ -133,9 +222,10 @@ class Beam:
         if "media_folders" in data:
             folders = [str(p).strip() for p in data["media_folders"] if str(p).strip()]
             self.config.set("media_folders", folders)
-        for key in ("cache_limit_gb", "web_mode", "keep_mac_awake"):
+        for key in ("cache_limit_gb", "web_mode", "keep_mac_awake", "torrent_upload_kbps", "torrent_stop_when_done"):
             if key in data:
                 self.config.set(key, data[key])
+        self.torrents.apply_limits()
         if data.get("tv_ip"):
             self.caster.add_host(str(data["tv_ip"]))
         if data.get("clear_cache"):
@@ -151,20 +241,55 @@ class Beam:
         path = data["path"]
         if not is_allowed(Path(path), self.config.media_folders):
             raise PermissionError("That file isn't inside your media folders.")
-        info = await probe(path)
+        info = await probe(path, stereo=bool(self.config.data.get("headphones_mode")))
         info["resume"] = self.config.get_position(path)
         return web.json_response(info)
 
+    async def api_headphones(self, request):
+        """Headphones mode: send stereo AAC so Google TV can route Cast audio to Bluetooth headphones.
+        Restarts what's playing (at the same spot) so the change applies right away."""
+        data = await request.json()
+        on = bool(data.get("on"))
+        self.config.set("headphones_mode", on)
+        src = self.source
+        restarted = False
+        if src and src.get("kind") in ("local", "torrent"):
+            snap = await asyncio.to_thread(self.player.snapshot)
+            pos = (snap.get("time") or 0) + ((src.get("offset") or 0) if src.get("mode") == "live" else 0)
+            if src["kind"] == "local":
+                await self._play_local(src["path"], pos, tid=src.get("tid"))
+            else:
+                t = self.torrents.get(src["tid"])
+                self.source = {**{k: src[k] for k in ("kind", "tid", "index", "title")}, "status": "Restarting…"}
+                asyncio.create_task(self.tapi._start(t, src["index"], pos))
+            restarted = True
+        return web.json_response({"ok": True, "restarted": restarted,
+                                  "web": bool(src and src.get("kind") == "web")})
+
     async def api_play_local(self, request):
         data = await request.json()
-        path = data["path"]
-        start = float(data.get("start") or 0)
-        job = await self.local.prepare(path)
+        job = await self._play_local(data["path"], float(data.get("start") or 0))
+        return web.json_response({"ok": True, "job": job.public() if job else None, "kodi": job is None})
+
+    async def _play_local(self, path: str, start: float, tid: str | None = None):
+        if self.use_kodi:
+            # Kodi plays the original file directly: no preparing, every track and subtitle available
+            if tid is None and not is_allowed(Path(path), self.config.media_folders):
+                raise PermissionError("That file isn't inside your media folders.")
+            self.local.cancel_others(None)
+            self.source = {"kind": "local", "path": path, "title": Path(path).stem, "mode": "kodi", "tid": tid}
+            subs = [self.original_url(str(p)) for p in find_external_subs(Path(path))]
+            await asyncio.to_thread(self.kodi.load, self.original_url(path), title=Path(path).stem,
+                                    start=start, subs=subs)
+            return None
+        job = await self.local.prepare(path, allow_any=tid is not None)
         self.local.cancel_others(job.id)
         self.source = {"kind": "local", "path": path, "title": Path(path).stem, "job": job.id,
                        "duration": job.info.get("duration"), "start": start}
+        if tid:
+            self.source["tid"] = tid
         asyncio.create_task(self._cast_when_ready(job.id, start))
-        return web.json_response({"ok": True, "job": job.public()})
+        return job
 
     async def _cast_when_ready(self, job_id: str, start: float) -> None:
         job = self.local.jobs[job_id]
@@ -192,15 +317,21 @@ class Beam:
             extra = {"hlsSegmentFormat": "fmp4", "hlsVideoSegmentFormat": "fmp4"}
         self.source["content_id"] = url
         try:
-            await asyncio.to_thread(self.caster.load, url, ctype, title=Path(job.path).stem,
+            await asyncio.to_thread(self.player.load, url, ctype, title=Path(job.path).stem,
                                     duration=info.get("duration"), tracks=tracks, extra=extra, start=start)
         except Exception as e:  # noqa: BLE001
-            self.caster.last_error = str(e)
+            self.player.last_error = str(e)
 
     # ------------------------------------------------------------------ web videos
     async def api_capture(self, request):
         data = await request.json()
-        self.web.add_captures(data.get("page_url", ""), data.get("page_title", ""), data.get("items", []))
+        self.web.add_captures(data.get("page_url", ""), data.get("page_title", ""), data.get("items", []),
+                              moved_from=data.get("moved_from"))
+        return web.json_response({"ok": True})
+
+    async def api_web_clear(self, request):
+        data = await request.json()
+        self.web.clear(data.get("page_url"))
         return web.json_response({"ok": True})
 
     async def api_play_web(self, request):
@@ -222,6 +353,8 @@ class Beam:
         else:
             raise ValueError("No video given")
         title = data.get("title") or (page or {}).get("title") or urlsplit(item["url"]).path.rsplit("/", 1)[-1]
+        if data.get("only_these_subs"):
+            page = {**(page or {}), "subs": []}  # the extension sent exactly this page's subtitles
         await self._cast_web(item, page, title, data.get("mode") or self.config["web_mode"],
                              data.get("duration"), data.get("thumb"))
         return web.json_response({"ok": True})
@@ -250,7 +383,7 @@ class Beam:
             "name": s.get("label") or s.get("lang") or f"Subtitle {i + 1}", "language": s.get("lang") or "en",
         } for i, s in enumerate(subs[:20])]
         self.source = {"kind": "web", "title": title, "page_url": (page or {}).get("url"), "duration": duration}
-        await asyncio.to_thread(self.caster.load, url, ctype, title=title, duration=duration,
+        await asyncio.to_thread(self.player.load, url, ctype, title=title, duration=duration,
                                 tracks=tracks, extra=extra, thumb=thumb)
 
     # ------------------------------------------------------------------ media served to the TV
@@ -276,6 +409,13 @@ class Beam:
         ext = Path(job.path).suffix.lower()
         ctype = "video/webm" if ext == ".webm" else "video/mp4"
         return web.FileResponse(job.path, headers={**CORS, "Content-Type": ctype})
+
+    async def serve_original_file(self, request):
+        path = self.originals.get(request.match_info["tok"])
+        if not path:
+            raise web.HTTPNotFound(headers=CORS)
+        ctype = mimetypes.guess_type(path)[0] or "application/octet-stream"
+        return web.FileResponse(path, headers={**CORS, "Content-Type": ctype})
 
     async def serve_sub(self, request):
         sess = self.web.sessions.get(request.match_info["sid"])
@@ -349,16 +489,21 @@ class Beam:
         r.add_post("/api/device", self.select_device)
         r.add_post("/api/control", self.control)
         r.add_post("/api/settings", self.settings)
+        r.add_post("/api/headphones", self.api_headphones)
+        r.add_post("/api/kodi", self.api_kodi)
+        r.add_get("/o/{tok}/{name}", self.serve_original_file)
         r.add_get("/api/browse", self.api_browse)
         r.add_post("/api/local/probe", self.api_probe)
         r.add_post("/api/local/play", self.api_play_local)
         r.add_post("/api/web/capture", self.api_capture)
         r.add_post("/api/web/play", self.api_play_web)
+        r.add_post("/api/web/clear", self.api_web_clear)
         r.add_post("/api/web/resolve", self.api_resolve)
         r.add_get("/m/{job}/{rel:.+}", self.serve_job_file)
         r.add_get("/f/{job}/{name}", self.serve_original)
         r.add_get("/s/{sid}/{n:\\d+}.vtt", self.serve_sub)
         r.add_get("/p/{sid}/{host}/{tail:.*}", self.relay)
+        self.tapi.routes(r)
         r.add_route("OPTIONS", "/{any:.*}", self.options)
         app.on_startup.append(self._startup)
         app.on_cleanup.append(self._cleanup)
@@ -366,10 +511,12 @@ class Beam:
 
     async def _startup(self, app) -> None:
         await self.web.start()
+        await self.torrents.start()
         await asyncio.to_thread(self.caster.start)
 
     async def _cleanup(self, app) -> None:
         await self.web.close()
+        await self.torrents.stop()
         await asyncio.to_thread(self.caster.stop)
 
 

@@ -477,3 +477,549 @@ aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing tr
 2026-12-09 19:32:16,045 ERROR pychromecast.socket_client: [Living room(192.168.1.64):8009] Failed to connect: [Errno 60] Operation timed out. aborting due to stop signal.
 2026-12-09 19:32:21,290 WARNING pychromecast.dial: Failed to determine cast type for host 192.168.1.64 (<urlopen error timed out>) (services:{HostServiceInfo(host='192.168.1.64', port=8009), MDNSServiceInfo(name='Smart-TV-Pro-55ec15fea8f400507d8075bc2384f62f._googlecast._tcp.local.')})
 2026-12-09 19:32:36,299 WARNING beam.cast: Reconnect failed: Execution of wait timed out after 15 s.
+2026-12-09 20:40:25,557 INFO beam.cast: Looking for TVs on the network… (known TV addresses: ['192.168.1.64'])
+2026-12-09 20:40:33,566 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:40:48,571 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:41:03,575 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:41:18,582 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:41:33,588 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:41:48,593 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:42:03,599 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:42:18,603 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:42:33,610 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:42:48,624 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:43:03,629 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:43:18,636 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:43:33,641 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:43:48,649 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:44:03,652 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:44:18,659 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:44:33,666 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:44:48,674 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:45:03,679 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:45:18,685 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:45:33,689 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:45:48,696 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:46:03,702 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:46:18,713 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:46:33,719 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:46:48,732 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:47:03,737 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:47:18,742 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:47:33,752 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:47:48,755 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:48:03,766 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:48:18,772 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:48:33,784 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:48:48,797 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:49:03,802 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:49:18,814 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:49:33,826 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:49:48,830 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:50:03,835 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:50:18,848 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:50:33,853 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:50:48,857 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:51:03,861 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:51:18,869 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:51:33,875 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:51:48,888 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:52:03,900 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:52:18,912 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:52:33,922 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:52:48,932 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:53:03,939 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:53:18,943 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:53:33,951 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 20:53:48,961 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 21:19:50,848 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-09 21:54:28,097 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-09 21:54:43,123 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 22:26:12,885 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-09 22:54:59,973 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-09 22:55:14,987 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-09 22:55:29,999 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-09 23:28:24,776 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-09 23:56:01,925 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-09 23:56:16,928 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 00:33:37,391 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 00:33:52,414 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 00:34:10,425 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 00:34:28,429 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 00:34:43,433 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 00:35:01,441 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 00:35:16,445 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 00:35:31,460 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 00:35:46,467 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 00:36:01,473 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 00:36:16,480 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 00:46:51,999 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 00:47:07,011 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 00:47:25,025 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 01:36:23,220 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 02:11:43,835 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 02:37:33,926 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 03:26:40,002 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 04:02:28,041 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 04:51:26,515 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 05:24:34,746 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 05:24:49,766 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 06:27:22,691 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 06:27:37,708 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 07:02:35,915 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 07:52:25,640 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 08:28:25,068 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 08:28:40,076 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 08:55:45,210 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 09:12:02,142 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 10:17:10,520 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 10:29:34,968 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 11:18:24,768 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 11:30:35,437 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-10 11:30:50,460 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 11:57:30,241 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 12:31:27,848 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 12:48:03,697 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 65] No route to host
+2026-12-10 12:48:18,714 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 13:32:30,492 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 14:03:20,243 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 14:33:37,051 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 14:33:52,061 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 14:50:14,391 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 15:34:33,195 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 15:55:39,749 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 16:35:30,406 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 17:08:23,871 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 17:23:48,238 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 17:24:06,254 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 17:36:34,924 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 18:10:14,943 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 18:37:39,225 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 18:37:54,236 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 18:38:12,249 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 18:38:30,257 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 18:38:45,270 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 18:39:03,277 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 18:39:18,286 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 18:39:33,288 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 18:39:48,300 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 18:57:28,217 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 19:38:31,718 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 20:10:27,259 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 20:39:33,746 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 20:39:48,763 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 20:56:54,991 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 21:40:32,726 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 21:40:47,747 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:41:05,759 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 21:45:19,793 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 21:45:34,812 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:45:52,835 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 21:46:07,845 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:46:25,852 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 21:46:40,860 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:46:58,865 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 21:47:13,871 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:47:31,879 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 21:47:46,888 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:48:01,895 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:48:16,902 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:48:31,909 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:48:46,915 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:49:01,917 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:49:16,925 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:49:31,928 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:49:46,932 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:50:01,940 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:50:16,944 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:50:31,949 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:50:46,954 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:51:01,966 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:51:16,970 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:51:31,974 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:51:46,978 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:52:01,981 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:52:16,985 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:52:31,988 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:52:46,996 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:53:02,001 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:53:17,009 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:53:32,016 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:53:47,022 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:54:02,028 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:54:17,034 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:54:32,042 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:54:47,048 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:55:02,056 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:55:17,059 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:55:32,063 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:55:47,065 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:56:02,070 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:56:17,074 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:56:32,081 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:56:47,089 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:57:02,099 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:57:17,102 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:57:32,108 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:57:47,110 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:58:02,114 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:58:17,122 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:58:32,128 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:58:47,133 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:59:02,140 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:59:17,147 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:59:32,154 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 21:59:47,159 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:00:02,164 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:00:17,169 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:00:32,179 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:00:47,186 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:01:02,192 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:01:17,195 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:01:32,197 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:01:47,202 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:02:02,207 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:02:17,212 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:02:32,215 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:02:47,222 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:03:02,227 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:03:17,233 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:03:32,239 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:03:47,245 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:04:02,253 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:04:17,258 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:04:32,264 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:04:47,268 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:05:02,274 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:05:17,278 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:05:32,284 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:05:47,289 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:06:02,293 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:06:17,299 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:06:32,301 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:06:47,307 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:07:02,315 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:07:17,320 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:07:32,323 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:07:47,330 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:08:02,332 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:08:17,339 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:08:32,343 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:08:47,348 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:09:02,355 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:09:17,358 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:09:32,359 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:09:47,366 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:10:02,373 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:10:17,379 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:10:32,382 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:10:47,388 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:11:02,395 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:11:17,399 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:11:32,407 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:11:47,414 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:12:02,449 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:22:40,787 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:22:55,795 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-10 22:55:24,200 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 23:12:41,437 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-10 23:12:56,456 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:03:39,855 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-11 00:11:11,486 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-11 00:11:26,499 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:11:44,510 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-11 00:11:59,520 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:12:14,531 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:12:32,542 WARNING beam.cast: Can't reach TV address 192.168.1.64: timed out
+2026-12-11 00:12:47,546 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:13:02,560 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:13:17,570 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:13:32,575 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:13:47,581 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:14:02,584 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:14:17,594 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:14:32,598 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:14:47,603 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:15:02,609 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:15:17,616 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:15:32,625 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:15:47,635 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:16:02,651 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:16:17,662 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:16:32,667 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:16:47,674 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:17:02,678 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:17:17,686 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:17:32,691 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:17:47,694 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:17:54,368 INFO beam.cast: Looking for TVs on the network… (known TV addresses: ['192.168.1.64'])
+2026-12-11 00:18:02,381 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:18:17,394 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:18:32,405 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:18:47,412 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 64] Host is down
+2026-12-11 00:19:03,471 WARNING beam.cast: Can't reach TV address 192.168.1.64: [Errno 61] Connection refused
+2026-12-11 00:19:12,332 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 00:19:27,681 ERROR beam.cast: Couldn't connect to the TV
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 149, in _try_select
+    self.select(uuid)
+  File "/Users/rahulmaurya/Downloads/beam/beam/caster.py", line 183, in select
+    cast.wait(timeout=15)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/pychromecast/__init__.py", line 509, in wait
+    raise RequestTimeout("wait", cast(float, timeout))
+pychromecast.error.RequestTimeout: Execution of wait timed out after 15 s.
+2026-12-11 00:19:32,922 INFO beam.cast: Connected to Living room
+2026-12-11 00:19:33,525 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 00:20:12,178 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 00:33:22,917 INFO beam.cast: Looking for TVs on the network… (known TV addresses: ['192.168.1.64'])
+2026-12-11 00:33:23,151 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 00:33:24,887 INFO beam.cast: Connected to Living room
+2026-12-11 00:33:57,509 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 00:41:32,024 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 00:43:16,024 INFO beam.cast: Reconnecting to the TV…
+2026-12-11 00:43:17,987 ERROR pychromecast.socket_client: [Living room(192.168.1.64):8009] Failed to connect: [Errno 60] Operation timed out. aborting due to stop signal.
+2026-12-11 00:43:46,039 WARNING pychromecast.dial: Failed to determine cast type for host 192.168.1.64 (<urlopen error timed out>) (services:{HostServiceInfo(host='192.168.1.64', port=8009), MDNSServiceInfo(name='Smart-TV-Pro-55ec15fea8f400507d8075bc2384f62f._googlecast._tcp.local.')})
+2026-12-11 00:44:01,043 WARNING beam.cast: Reconnect failed: Execution of wait timed out after 15 s.
+2026-12-11 01:51:00,844 INFO beam.cast: Connected to Living room
+2026-12-11 02:14:06,670 INFO beam.cast: Reconnecting to the TV…
+2026-12-11 02:14:06,691 WARNING pychromecast.dial: Failed to determine cast type for host 192.168.1.64 (<urlopen error [Errno 64] Host is down>) (services:{HostServiceInfo(host='192.168.1.64', port=8009)})
+2026-12-11 02:14:21,705 WARNING beam.cast: Reconnect failed: Execution of wait timed out after 15 s.
+2026-12-11 02:17:15,725 ERROR pychromecast.socket_client: [(192.168.1.64):8009] Failed to connect: timed out. aborting due to stop signal.
+2026-12-11 02:17:17,459 INFO beam.cast: Connected to Living room
+2026-12-11 02:18:37,350 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 02:27:13,560 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 02:27:38,899 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:29:48,980 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:37:07,331 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:41:55,947 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:42:14,907 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:44:18,045 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:45:20,090 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:47:34,589 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:54:58,226 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:55:29,647 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:56:57,038 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 463, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
+2026-12-11 02:57:50,812 INFO beam.cast: Looking for TVs on the network… (known TV addresses: ['192.168.1.64'])
+2026-12-11 02:57:50,945 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 02:57:51,308 INFO beam.cast: Connected to Living room
+2026-12-11 02:59:03,124 INFO beam.cast: Looking for TVs on the network… (known TV addresses: ['192.168.1.64'])
+2026-12-11 02:59:03,389 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 02:59:04,933 INFO beam.cast: Connected to Living room
+2026-12-11 03:00:00,513 INFO beam.cast: Found TV: Living room (192.168.1.64)
+2026-12-11 03:00:18,879 ERROR beam: request failed
+Traceback (most recent call last):
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 118, in auth_mw
+    resp = await handler(request)
+           ^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/beam/server.py", line 471, in relay
+    await resp.prepare(request)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 464, in prepare
+    return await self._start(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 472, in _start
+    await self._write_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/web_response.py", line 553, in _write_headers
+    writer.send_headers()
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 239, in send_headers
+    self._write(headers_buf)
+  File "/Users/rahulmaurya/Downloads/beam/.venv/lib/python3.12/site-packages/aiohttp/http_writer.py", line 103, in _write
+    raise ClientConnectionResetError("Cannot write to closing transport")
+aiohttp.client_exceptions.ClientConnectionResetError: Cannot write to closing transport
